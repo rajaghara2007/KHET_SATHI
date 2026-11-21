@@ -1,0 +1,123 @@
+{
+  "app_name": "KhetSathi",
+  "tagline": "Your Smart AI Agricultural Companion",
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "back": "Back",
+    "next": "Next",
+    "continue": "Continue",
+    "select": "Select",
+    "view_all": "View All",
+    "status": "Status",
+    "date": "Date",
+    "acres": "Acres",
+    "offline_notice": "You are currently offline. Viewing cached information."
+  },
+  "nav": {
+    "home": "Home",
+    "ask": "Ask AI",
+    "records": "Records",
+    "damage": "Loss Report",
+    "settings": "Settings"
+  },
+  "auth": {
+    "welcome_title": "Welcome to KhetSathi",
+    "welcome_subtitle": "Empowering Indian farmers with instant, intelligent crop diagnosis & guidance",
+    "email_label": "Email Address",
+    "password_label": "Password",
+    "login_btn": "Sign In",
+    "register_btn": "Create Account",
+    "switch_to_register": "New farmer? Create an account",
+    "switch_to_login": "Already registered? Sign In",
+    "demo_login_btn": "⚡ 1-Click Farmer Demo Login",
+    "demo_login_note": "For buildathon judges and offline demonstration",
+    "logout": "Sign Out"
+  },
+  "lang_screen": {
+    "title": "Choose Your Language",
+    "subtitle": "Select the language you are most comfortable speaking and reading"
+  },
+  "dashboard": {
+    "greeting": "Namaste, Farmer Friend!",
+    "crop_in_focus": "Current Crop",
+    "change_crop": "Change Crop",
+    "quick_actions": "Quick Actions",
+    "ask_problem_title": "Ask Crop Problem",
+    "ask_problem_desc": "Take photo or describe symptoms for instant AI advice",
+    "records_title": "My Farm Records",
+    "records_desc": "Manage farms, plots and track past cases",
+    "damage_title": "Crop Damage Report",
+    "damage_desc": "Document crop loss with photos and generate official PDF",
+    "expert_title": "Agricultural Expert",
+    "expert_desc": "Escalate complex problems for professional agronomist review",
+    "recent_cases": "Recent Advisory Cases",
+    "no_cases": "No past advisory cases yet. Tap 'Ask Crop Problem' to start."
+  },
+  "crops": {
+    "title": "Select Your Crop",
+    "search_placeholder": "Search crop (e.g. Cotton, Wheat, Rice)...",
+    "all_crops": "Major Indian Crops"
+  },
+  "ask": {
+    "title": "Ask KhetSathi",
+    "crop_label": "Crop Selected",
+    "photo_label": "Upload or Capture Crop Photos (Up to 3)",
+    "add_photo": "Add Photo",
+    "take_camera": "Take Camera Photo",
+    "problem_label": "Describe the Problem",
+    "problem_placeholder": "What symptoms do you notice? (e.g. Yellowing leaf edges, black spots, wilting at base, insect holes)...",
+    "submit_btn": "Analyze Crop Problem",
+    "analyzing": "Analyzing with Gemini AI..."
+  },
+  "follow_up": {
+    "title": "A Few Quick Questions",
+    "subtitle": "Answering these helps KhetSathi give precise, actionable recommendations",
+    "submit_answers": "Get Complete AI Guidance"
+  },
+  "guidance": {
+    "title": "AI Agricultural Guidance",
+    "summary": "Observation Summary",
+    "photo_analysis": "Visible Photo Findings",
+    "possible_causes": "Possible Causes",
+    "confidence": "Confidence",
+    "recommended_steps": "Recommended Action Steps",
+    "precautions": "Safety Precautions",
+    "sources": "Agricultural Sources & References",
+    "ask_expert_btn": "Request Expert Review",
+    "save_case_btn": "Save to My Records",
+    "read_aloud": "Read Aloud (Voice)"
+  },
+  "damage": {
+    "title": "Crop Damage Assessment",
+    "new_report": "New Damage Report",
+    "cause_label": "Cause of Damage",
+    "date_label": "Date of Event",
+    "area_label": "Affected Area (Acres)",
+    "loss_label": "Estimated Loss (₹ INR)",
+    "desc_label": "Damage Details & Remarks",
+    "photo_label": "Evidence Photos",
+    "generate_pdf": "Download PDF Report",
+    "share_report": "Share Report",
+    "disclaimer": "This document records farmer-submitted information for insurance assessment purposes."
+  },
+  "expert": {
+    "title": "Krishi Expert Support",
+    "subtitle": "Connect with agronomists and KVK specialists for escalated problems",
+    "note_placeholder": "Add any additional details or urgency note for the expert...",
+    "submit_btn": "Submit for Expert Assistance",
+    "status_pending": "Pending Agronomist Review",
+    "status_answered": "Expert Response Received"
+  },
+  "settings": {
+    "title": "Settings",
+    "profile_section": "Farmer Profile",
+    "language_section": "Language / भाषा",
+    "privacy_title": "Data Privacy & Safety",
+    "privacy_desc": "Your crop photos and agricultural data are securely encrypted. We never share your personal location or phone number.",
+    "delete_account": "Delete Account & Data",
+    "version": "KhetSathi Version 1.0.0 (Buildathon Edition)"
+  }
+}

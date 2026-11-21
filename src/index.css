@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --primary: #15803d; /* Emerald green 700 */
+    --primary-dark: #166534; /* Emerald green 800 */
+    --primary-light: #dcfce7; /* Emerald green 100 */
+    --accent: #d97706; /* Amber 600 */
+    --accent-light: #fef3c7; /* Amber 100 */
+    --surface: #ffffff;
+    --background: #f8fafc; /* Slate 50 */
+    --text-primary: #0f172a; /* Slate 900 */
+    --text-secondary: #475569; /* Slate 600 */
+  }
+
+  body {
+    background-color: #f1f5f9;
+    color: var(--text-primary);
+    font-family: 'Mukta', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+}
+
+/* Mobile-first frame for browser testing & responsive display */
+.mobile-container {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: #ffffff;
+  position: relative;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ensure minimum touch targets of 48px for agricultural mobile usability */
+.touch-target {
+  min-height: 48px;
+  min-width: 48px;
+}
