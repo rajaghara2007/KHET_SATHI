@@ -1,16 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FileSpreadsheet, Download, Plus, AlertCircle, Camera } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { useAppStore } from '../../lib/store';
 import { generateDamagePdf } from '../../lib/pdfGenerator';
+import { damageService } from '../../services/damageService';
 import type { DamageReport } from '../../types';
 
 export const DamageReportScreen: React.FC = () => {
   const { t } = useTranslation();
   const { userProfile, selectedCrop } = useAppStore();
 
+  const [reports, setReports] = useState<DamageReport[]>([]);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [damageType, setDamageType] = useState<DamageReport['damage_type']>('pest');
   const [eventDate, setEventDate] = useState(new Date().toISOString().split('T')[0] || '');
@@ -20,23 +22,35 @@ export const DamageReportScreen: React.FC = () => {
     'Unseasonal heavy rainfall followed by severe pink bollworm pest infestation damaged opening cotton bolls.'
   );
 
-  const sampleReport: DamageReport = {
-    id: 'dmg-report-001',
-    user_id: userProfile?.id || 'demo-user',
-    crop_id: selectedCrop?.id || 'crop-cotton',
-    crop_name: selectedCrop?.names.en || 'Cotton',
-    damage_type: damageType,
-    event_date: eventDate,
-    affected_area_acres: parseFloat(area) || 2.5,
-    estimated_loss_inr: parseFloat(lossAmount) || 45000,
-    description: description,
-    photo_paths: ['evidence-1.jpg', 'evidence-2.jpg'],
-    status: 'final',
-    created_at: new Date().toISOString(),
+  const userId = userProfile?.id || 'demo-user-1';
+
+  useEffect(() => {
+    loadReports();
+  }, [userId]);
+
+  const loadReports = async () => {
+    const list = await damageService.getDamageReports(userId);
+    setReports(list);
   };
 
-  const handleDownload = () => {
-    generateDamagePdf(sampleReport, userProfile?.display_name || 'Ramesh Patel');
+  const handleCreateReport = async () => {
+    const newReport = await damageService.createDamageReport({
+      user_id: userId,
+      crop_id: selectedCrop?.id || 'crop-cotton',
+      crop_name: selectedCrop?.names.en || 'Cotton',
+      damage_type: damageType,
+      event_date: eventDate,
+      affected_area_acres: parseFloat(area) || 1.0,
+      estimated_loss_inr: parseFloat(lossAmount) || 10000,
+      description,
+      photo_paths: ['evidence-1.jpg', 'evidence-2.jpg'],
+      status: 'final',
+    });
+
+    setIsFormOpen(false);
+    await loadReports();
+    // Auto-generate PDF preview
+    generateDamagePdf(newReport, userProfile?.display_name || 'Ramesh Patel');
   };
 
   return (
@@ -54,7 +68,7 @@ export const DamageReportScreen: React.FC = () => {
 
         <button
           onClick={() => setIsFormOpen(!isFormOpen)}
-          className="touch-target px-3 py-1.5 bg-amber-600 text-white rounded-xl text-xs font-bold flex items-center gap-1 shadow-xs hover:bg-amber-700 transition-colors"
+          className="touch-target px-3 py-1.5 bg-amber-600 text-white rounded-xl text-xs font-bold flex items-center gap-1 shadow-xs hover:bg-amber-700 transition-colors cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>{isFormOpen ? t('common.cancel') : t('damage.new_report')}</span>
@@ -142,57 +156,58 @@ export const DamageReportScreen: React.FC = () => {
             <Button
               variant="accent"
               size="md"
-              onClick={() => {
-                setIsFormOpen(false);
-                alert('Crop damage report saved successfully!');
-              }}
-              className="w-full font-bold"
+              onClick={handleCreateReport}
+              className="w-full font-bold cursor-pointer"
             >
-              Save Report & Add Photos
+              Save Report & Generate PDF
             </Button>
           </div>
         </Card>
       )}
 
       {/* Saved Reports Card */}
-      <Card className="p-4 border-slate-200">
-        <div className="flex items-start justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-red-100 text-red-800">
-                Pest Attack (गुलाबी सुंडी)
-              </span>
-              <span className="text-xs text-slate-400">•</span>
-              <span className="text-xs text-slate-500">{sampleReport.event_date}</span>
+      <div className="space-y-3">
+        {reports.map((report) => (
+          <Card key={report.id} className="p-4 border-slate-200">
+            <div className="flex items-start justify-between">
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-red-100 text-red-800">
+                    {report.damage_type.toUpperCase()}
+                  </span>
+                  <span className="text-xs text-slate-400">•</span>
+                  <span className="text-xs text-slate-500">{report.event_date}</span>
+                </div>
+                <h4 className="font-extrabold text-base text-slate-900 mt-1">
+                  {report.crop_name}: {report.affected_area_acres} Acres damaged
+                </h4>
+                <p className="text-sm font-extrabold text-amber-800 mt-0.5">
+                  Estimated Loss: ₹{report.estimated_loss_inr.toLocaleString('en-IN')}
+                </p>
+                <p className="text-xs text-slate-600 mt-2 line-clamp-2">
+                  {report.description}
+                </p>
+              </div>
             </div>
-            <h4 className="font-extrabold text-base text-slate-900 mt-1">
-              Cotton: {sampleReport.affected_area_acres} Acres damaged
-            </h4>
-            <p className="text-sm font-extrabold text-amber-800 mt-0.5">
-              Estimated Loss: ₹{sampleReport.estimated_loss_inr.toLocaleString('en-IN')}
-            </p>
-            <p className="text-xs text-slate-600 mt-2 line-clamp-2">
-              {sampleReport.description}
-            </p>
-          </div>
-        </div>
 
-        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-          <span className="text-xs text-slate-500 flex items-center gap-1">
-            <Camera className="w-3.5 h-3.5 text-slate-400" /> 2 Evidence Photos
-          </span>
+            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span className="text-xs text-slate-500 flex items-center gap-1">
+                <Camera className="w-3.5 h-3.5 text-slate-400" /> Evidence Photos Attached
+              </span>
 
-          <Button
-            variant="outline"
-            size="sm"
-            leftIcon={<Download className="w-4 h-4 text-emerald-700" />}
-            onClick={handleDownload}
-            className="text-xs font-bold"
-          >
-            {t('damage.generate_pdf')}
-          </Button>
-        </div>
-      </Card>
+              <Button
+                variant="outline"
+                size="sm"
+                leftIcon={<Download className="w-4 h-4 text-emerald-700" />}
+                onClick={() => generateDamagePdf(report, userProfile?.display_name || 'Ramesh Patel')}
+                className="text-xs font-bold cursor-pointer"
+              >
+                {t('damage.generate_pdf')}
+              </Button>
+            </div>
+          </Card>
+        ))}
+      </div>
 
       {/* Legal Disclaimer Box */}
       <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 text-amber-950 text-xs leading-relaxed">

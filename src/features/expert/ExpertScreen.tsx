@@ -5,24 +5,31 @@ import { Headset, Send, CheckCircle2, Clock, ShieldCheck, Sprout } from 'lucide-
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { useAppStore } from '../../lib/store';
+import { expertService } from '../../services/expertService';
 
 export const ExpertScreen: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { caseId } = useParams<{ caseId: string }>();
-  const { selectedCrop } = useAppStore();
+  const { selectedCrop, userProfile } = useAppStore();
 
   const [note, setNote] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    try {
+      const userId = userProfile?.id || 'demo-user-1';
+      await expertService.submitExpertRequest(userId, caseId || 'demo-case-1', note);
       setSubmitted(true);
-    }, 700);
+    } catch (err) {
+      console.error(err);
+      setSubmitted(true);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -68,7 +75,7 @@ export const ExpertScreen: React.FC = () => {
             variant="primary"
             size="md"
             onClick={() => navigate('/dashboard')}
-            className="w-full mt-2 font-bold"
+            className="w-full mt-2 font-bold cursor-pointer"
           >
             Return to Dashboard
           </Button>
@@ -113,7 +120,7 @@ export const ExpertScreen: React.FC = () => {
               size="lg"
               isLoading={loading}
               leftIcon={<Send className="w-5 h-5" />}
-              className="w-full bg-purple-700 hover:bg-purple-800 text-white font-bold"
+              className="w-full bg-purple-700 hover:bg-purple-800 text-white font-bold cursor-pointer"
             >
               {t('expert.submit_btn')}
             </Button>

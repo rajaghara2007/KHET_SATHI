@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KhetSathi</string>
+    <string name="title_activity_main">KhetSathi</string>
+    <string name="package_name">com.khetsathi.app</string>
+    <string name="custom_url_scheme">com.khetsathi.app</string>
+</resources>

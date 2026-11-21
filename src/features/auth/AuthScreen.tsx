@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { Sprout, ShieldCheck, Zap } from 'lucide-react';
+import { Sprout, ShieldCheck, Zap, AlertCircle } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { useAppStore } from '../../lib/store';
+import { authService } from '../../services/authService';
 
 export const AuthScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -16,10 +17,11 @@ export const AuthScreen: React.FC = () => {
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleDemoLogin = () => {
+  const handleDemoLogin = async () => {
     // 1-Click Farmer Demo Login for buildathon judges & immediate demonstration
-    setUserProfile({
+    const demoProfile = {
       id: 'demo-farmer-id-1234',
       display_name: 'Ramesh Patel (किसान मित्र)',
       preferred_language: language,
@@ -28,28 +30,40 @@ export const AuthScreen: React.FC = () => {
       district: 'Rajkot',
       village: 'Gondal',
       created_at: new Date().toISOString(),
-    });
+    };
+    setUserProfile(demoProfile);
+    localStorage.setItem('khetsathi_user_profile', JSON.stringify(demoProfile));
     navigate('/dashboard');
   };
 
-  const handleAuth = (e: React.FormEvent) => {
+  const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Instant fallback/mock login if Supabase credentials are not yet entered
-    setTimeout(() => {
-      setUserProfile({
-        id: 'user-' + Math.random().toString(36).substring(2, 9),
-        display_name: name || (email.split('@')[0] ?? 'Kisan Sathi'),
-        preferred_language: language,
-        phone: '+91 98989 12345',
-        state: 'Madhya Pradesh',
-        district: 'Indore',
-        village: 'Sanwer',
-        created_at: new Date().toISOString(),
-      });
+    setErrorMsg(null);
+
+    try {
+      if (isRegister) {
+        const { profile, error } = await authService.signUp(email, password, name || 'Farmer', language);
+        if (error) {
+          setErrorMsg(error);
+        } else if (profile) {
+          setUserProfile(profile);
+          navigate('/dashboard');
+        }
+      } else {
+        const { profile, error } = await authService.signIn(email, password);
+        if (error) {
+          setErrorMsg(error);
+        } else if (profile) {
+          setUserProfile(profile);
+          navigate('/dashboard');
+        }
+      }
+    } catch (err: any) {
+      setErrorMsg(err.message || 'Authentication failed. Please check credentials.');
+    } finally {
       setLoading(false);
-      navigate('/dashboard');
-    }, 600);
+    }
   };
 
   return (
@@ -73,6 +87,13 @@ export const AuthScreen: React.FC = () => {
 
       <div className="my-6">
         <Card className="border-emerald-100/80 shadow-md">
+          {errorMsg && (
+            <div className="p-3 mb-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+              <span>{errorMsg}</span>
+            </div>
+          )}
+
           <form onSubmit={handleAuth} className="space-y-3.5">
             {isRegister && (
               <div>
@@ -132,8 +153,11 @@ export const AuthScreen: React.FC = () => {
           <div className="mt-3 text-center">
             <button
               type="button"
-              onClick={() => setIsRegister(!isRegister)}
-              className="text-xs font-bold text-emerald-700 hover:underline p-1"
+              onClick={() => {
+                setIsRegister(!isRegister);
+                setErrorMsg(null);
+              }}
+              className="text-xs font-bold text-emerald-700 hover:underline p-1 cursor-pointer"
             >
               {isRegister ? t('auth.switch_to_login') : t('auth.switch_to_register')}
             </button>

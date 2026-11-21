@@ -1,22 +1,26 @@
 import React, { useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { Camera, Image as ImageIcon, X, Sparkles, Sprout, ArrowRight } from 'lucide-react';
+import { Camera, Image as ImageIcon, X, Sparkles, Sprout, ArrowRight, AlertCircle } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { useAppStore } from '../../lib/store';
 import { CROPS_CATALOG } from '../../lib/cropCatalog';
 import { compressImage } from '../../lib/imageCompressor';
+import { storageService } from '../../services/storageService';
+import { caseService } from '../../services/caseService';
+import { aiService } from '../../services/aiService';
 
 export const AskScreen: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { selectedCrop, language } = useAppStore();
+  const { selectedCrop, language, userProfile } = useAppStore();
 
   const currentCrop = selectedCrop || CROPS_CATALOG[0]!;
   const [problemText, setProblemText] = useState('');
   const [photos, setPhotos] = useState<{ file: File; preview: string }[]>([]);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
@@ -40,16 +44,58 @@ export const AskScreen: React.FC = () => {
     setPhotos((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!problemText.trim() && photos.length === 0) return;
 
     setLoading(true);
-    // Smooth transition into Follow-up loop or direct Guidance
-    setTimeout(() => {
+    setErrorMsg(null);
+
+    try {
+      const userId = userProfile?.id || 'demo-user-1';
+
+      // 1. Upload photos to storage
+      const uploadedUrls: string[] = [];
+      for (const p of photos) {
+        const url = await storageService.uploadPhoto(p.file, 'crop-photos', userId);
+        uploadedUrls.push(url);
+      }
+
+      // 2. Call AI guidance service (Edge Function or intelligent agricultural fallback)
+      const guidance = await aiService.askKhetSathi({
+        crop_name: currentCrop.names[language] || currentCrop.names.en,
+        language,
+        question: problemText,
+        photo_urls: uploadedUrls,
+      });
+
+      // 3. Create case record in Supabase
+      const newCase = await caseService.createCase(
+        userId,
+        currentCrop.id,
+        `${currentCrop.names.en}: ${problemText.substring(0, 40)}...`,
+        language,
+        problemText,
+        uploadedUrls
+      );
+
+      // 4. Save guidance and navigate based on status
+      await caseService.saveAssistantResponse(newCase.id, guidance);
+
+      // Store current guidance in session storage for immediate viewing
+      sessionStorage.setItem(`khetsathi_active_guidance_${newCase.id}`, JSON.stringify(guidance));
+
+      if (guidance.status === 'needs_more_info' && guidance.follow_up_questions.length > 0) {
+        navigate(`/case/${newCase.id}/follow-up`);
+      } else {
+        navigate(`/case/${newCase.id}`);
+      }
+    } catch (err: any) {
+      console.error('Ask submit error:', err);
+      setErrorMsg('Failed to process case. Please try again.');
+    } finally {
       setLoading(false);
-      navigate('/case/demo-case-1/follow-up');
-    }, 800);
+    }
   };
 
   return (
@@ -67,6 +113,13 @@ export const AskScreen: React.FC = () => {
         </button>
       </div>
 
+      {errorMsg && (
+        <div className="p-3 mb-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+          <span>{errorMsg}</span>
+        </div>
+      )}
+
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Photo Upload Card */}
         <Card className="p-4 border-slate-200">
@@ -81,7 +134,7 @@ export const AskScreen: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => removePhoto(idx)}
-                  className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-900/70 text-white flex items-center justify-center"
+                  className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-900/70 text-white flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -93,7 +146,7 @@ export const AskScreen: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => cameraInputRef.current?.click()}
-                  className="touch-target aspect-square rounded-2xl border-2 border-dashed border-emerald-400 bg-emerald-50/50 hover:bg-emerald-100/60 flex flex-col items-center justify-center text-emerald-800 transition-colors"
+                  className="touch-target aspect-square rounded-2xl border-2 border-dashed border-emerald-400 bg-emerald-50/50 hover:bg-emerald-100/60 flex flex-col items-center justify-center text-emerald-800 transition-colors cursor-pointer"
                 >
                   <Camera className="w-6 h-6 mb-1 text-emerald-700" />
                   <span className="text-[11px] font-bold">Camera</span>
@@ -102,7 +155,7 @@ export const AskScreen: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="touch-target aspect-square rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100 flex flex-col items-center justify-center text-slate-600 transition-colors"
+                  className="touch-target aspect-square rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100 flex flex-col items-center justify-center text-slate-600 transition-colors cursor-pointer"
                 >
                   <ImageIcon className="w-6 h-6 mb-1 text-slate-500" />
                   <span className="text-[11px] font-bold">Gallery</span>
@@ -165,7 +218,7 @@ export const AskScreen: React.FC = () => {
                   onClick={() =>
                     setProblemText((prev) => (prev ? `${prev}, ${chip}` : chip))
                   }
-                  className="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 text-slate-600 text-xs font-medium border border-slate-200/80 transition-colors"
+                  className="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 text-slate-600 text-xs font-medium border border-slate-200/80 transition-colors cursor-pointer"
                 >
                   + {chip}
                 </button>

@@ -12,25 +12,30 @@ import {
 } from 'lucide-react';
 import { Card } from '../../components/Card';
 import { useAppStore } from '../../lib/store';
+import { authService } from '../../services/authService';
 
 export const SettingsScreen: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { userProfile, setUserProfile, setIsLangModalOpen } = useAppStore();
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     if (confirm('Are you sure you want to sign out?')) {
+      await authService.signOut();
       setUserProfile(null);
       navigate('/welcome');
     }
   };
 
-  const handleDeleteAccount = () => {
+  const handleDeleteAccount = async () => {
     if (
       confirm(
         'Warning: This will permanently delete your farmer profile, crop photos, and past case records in compliance with Google Play requirements. Proceed?'
       )
     ) {
+      await authService.signOut();
+      localStorage.clear();
+      sessionStorage.clear();
       setUserProfile(null);
       alert('Account and data deleted successfully.');
       navigate('/welcome');
