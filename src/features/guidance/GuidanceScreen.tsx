@@ -11,9 +11,16 @@ import {
   BookmarkCheck,
   Sprout,
   Check,
+  ShieldCheck,
+  ChevronDown,
+  ChevronUp,
+  Sparkles,
+  ExternalLink,
+  Plus,
 } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
+import { Badge } from '../../components/Badge';
 import type { AiGuidanceResponse } from '../../types';
 
 export const GuidanceScreen: React.FC = () => {
@@ -23,6 +30,7 @@ export const GuidanceScreen: React.FC = () => {
 
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
+  const [activeTab, setActiveTab] = useState<'diagnosis' | 'treatment' | 'prevention'>('diagnosis');
 
   // Default initial guidance
   const [guidance, setGuidance] = useState<AiGuidanceResponse>({
@@ -31,42 +39,44 @@ export const GuidanceScreen: React.FC = () => {
     summary:
       'Visible signs of Pink Bollworm (Pectinophora gossypiella) infestation on developing cotton bolls. Punctured entrance holes with internal frass and larval presence observed.',
     observations: [
-      'Punctured holes visible on mid-stage developing bolls.',
-      'Brown staining and frass at entry points.',
-      'Premature opening and rotted internal lint fibers in sampled bolls.',
+      'Punctured entrance holes visible on mid-stage developing bolls.',
+      'Brown staining and frass deposits around entry points.',
+      'Premature boll opening and rotted internal lint fibers in sampled bolls.',
     ],
     possible_causes: [
       {
         cause: 'Pink Bollworm (गुलाबी सुंडी / ગુલાબી ઈયળ)',
         confidence: 'high',
+        confidence_percentage: 92,
         reasoning:
           'Characteristic circular entrance holes and larval feeding damage inside carpels match Pink Bollworm life cycle during boll formation.',
       },
       {
         cause: 'Spotted Bollworm (Earias vittella)',
         confidence: 'low',
+        confidence_percentage: 24,
         reasoning: 'Secondary possibility if shoot boring is also noticed on neighboring stems.',
       },
     ],
     follow_up_questions: [],
     next_steps: [
-      'Install 5 pheromone traps per acre immediately to monitor moth emergence.',
-      'Collect and safely destroy rosette flowers and dropped bolls.',
-      'Release Trichogramma bactrae parasitoids (50,000/acre) at 7-10 day intervals.',
-      'Consult your local Krishi Vigyan Kendra (KVK) officer for approved bio-pesticide sprays.',
+      'Install 5 pheromone traps per acre immediately to monitor and disrupt male moth emergence.',
+      'Collect and safely destroy rosette flowers and dropped bolls from the field.',
+      'Release Trichogramma bactrae parasitoids (50,000/acre) at 7-10 day intervals as organic biocontrol.',
+      'Consult your local Krishi Vigyan Kendra (KVK) extension officer for approved bio-pesticide sprays.',
     ],
     precautions: [
       'Wear protective gloves, eye protection, and a cloth face mask when applying any treatments.',
-      'Never spray against the wind or during hot midday hours.',
+      'Never spray against the wind or during hot midday hours to prevent pesticide drift.',
       'Strictly avoid unverified chemical cocktails or off-label doses.',
     ],
     sources: [
       {
-        title: 'ICAR - Central Institute for Cotton Research (CICR) Pest Advisory',
+        title: 'ICAR - Central Institute for Cotton Research (CICR) Advisory',
         url: 'https://cicr.icar.gov.in',
       },
       {
-        title: 'Krishi Vigyan Kendra (KVK) Gujarat Agricultural University Guidelines',
+        title: 'Krishi Vigyan Kendra (KVK) Agricultural University Guidelines',
         url: 'https://kvk.icar.gov.in',
       },
     ],
@@ -113,24 +123,24 @@ export const GuidanceScreen: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 p-4 pb-20 space-y-4 bg-slate-50">
+    <div className="flex-1 p-4 pb-24 space-y-4 bg-[#F6F8F4]">
       {/* Top Header & Read Aloud Action */}
       <div className="flex items-center justify-between">
         <div>
-          <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-1">
-            <Sprout className="w-3.5 h-3.5" /> Case #{id?.substring(0, 8) || '1'}
+          <span className="text-[10px] font-black text-[#1B5E3B] uppercase tracking-wider flex items-center gap-1">
+            <Sparkles className="w-3.5 h-3.5 text-[#2E8B57]" /> ICAR-Grounded AI Guidance
           </span>
-          <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">
-            {t('guidance.title')}
+          <h2 className="text-xl font-black text-[#1C2520] tracking-tight">
+            Diagnostic Advisory
           </h2>
         </div>
 
         <button
           onClick={handleReadAloud}
-          className={`touch-target px-3 py-2 rounded-2xl flex items-center gap-1.5 text-xs font-bold transition-all shadow-xs cursor-pointer ${
+          className={`touch-target px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold transition-all shadow-xs cursor-pointer ${
             isSpeaking
-              ? 'bg-amber-600 text-white animate-pulse'
-              : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+              ? 'bg-[#E9A23B] text-white animate-pulse'
+              : 'bg-[#EBF3EE] text-[#1B5E3B] hover:bg-[#D9EADF] border border-[#1B5E3B]/20'
           }`}
         >
           {isSpeaking ? (
@@ -139,164 +149,171 @@ export const GuidanceScreen: React.FC = () => {
             </>
           ) : (
             <>
-              <Volume2 className="w-4 h-4" /> {t('guidance.read_aloud')}
+              <Volume2 className="w-4 h-4 text-[#1B5E3B]" /> Read Aloud (बोलें)
             </>
           )}
         </button>
       </div>
 
-      {/* Observation Summary Card */}
-      <Card className="p-4 border-emerald-200 bg-white shadow-xs">
-        <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">
-          {t('guidance.summary')}
-        </h4>
-        <p className="text-sm font-semibold text-slate-900 leading-relaxed">
-          {guidance.summary}
-        </p>
+      {/* Segmented Tabs */}
+      <div className="flex rounded-xl bg-white p-1 border border-[#E5EAE4] shadow-2xs">
+        {[
+          { id: 'diagnosis', label: '1. Diagnosis' },
+          { id: 'treatment', label: '2. Treatment Steps' },
+          { id: 'prevention', label: '3. Precautions' },
+        ].map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveTab(tab.id as any)}
+            className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+              activeTab === tab.id
+                ? 'bg-[#1B5E3B] text-white shadow-xs'
+                : 'text-[#68736C] hover:text-[#1C2520]'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
 
-        {guidance.observations?.length > 0 && (
-          <div className="mt-3 pt-3 border-t border-slate-100">
-            <span className="text-[11px] font-bold text-slate-500 uppercase block mb-1">
-              {t('guidance.photo_analysis')}
+      {/* Tab 1: Diagnosis & Observations */}
+      {activeTab === 'diagnosis' && (
+        <div className="space-y-3.5 animate-in fade-in duration-200">
+          {/* Summary */}
+          <Card className="p-4 border-[#1B5E3B]/25 bg-white shadow-2xs space-y-2">
+            <span className="text-[10px] font-black text-[#68736C] uppercase tracking-wider block">
+              Observed Symptoms & Summary
             </span>
-            <ul className="space-y-1">
-              {guidance.observations.map((obs, i) => (
-                <li key={i} className="text-xs text-slate-700 flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-1.5 shrink-0" />
-                  <span>{obs}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </Card>
+            <p className="text-sm font-bold text-[#1C2520] leading-relaxed">
+              {guidance.summary}
+            </p>
 
-      {/* Possible Causes & Confidence Pill */}
-      {guidance.possible_causes?.length > 0 && (
-        <Card className="p-4 border-slate-200 bg-white">
-          <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">
-            {t('guidance.possible_causes')}
-          </h4>
-          <div className="space-y-2.5">
-            {guidance.possible_causes.map((item, idx) => (
-              <div
-                key={idx}
-                className="p-3 rounded-xl border border-slate-200 bg-slate-50/70"
-              >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-extrabold text-sm text-slate-900">
-                    {item.cause}
-                  </span>
-                  <span
-                    className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
-                      item.confidence === 'high'
-                        ? 'bg-red-100 text-red-800'
-                        : item.confidence === 'medium'
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'bg-slate-200 text-slate-700'
-                    }`}
-                  >
-                    {item.confidence} confidence
-                  </span>
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  {item.reasoning}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Card>
-      )}
-
-      {/* Recommended Steps */}
-      {guidance.next_steps?.length > 0 && (
-        <Card className="p-4 border-emerald-300 bg-emerald-50/40">
-          <h4 className="text-xs font-bold text-emerald-900 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-            {t('guidance.recommended_steps')}
-          </h4>
-          <ol className="space-y-2">
-            {guidance.next_steps.map((step, idx) => (
-              <li
-                key={idx}
-                className="flex items-start gap-2.5 text-xs text-slate-800 font-medium"
-              >
-                <span className="w-5 h-5 rounded-full bg-emerald-700 text-white font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
-                  {idx + 1}
+            {guidance.observations?.length > 0 && (
+              <div className="pt-2 border-t border-[#E5EAE4] mt-2">
+                <span className="text-[11px] font-extrabold text-[#1B5E3B] block mb-1">
+                  Field Observations:
                 </span>
-                <span className="leading-relaxed">{step}</span>
-              </li>
-            ))}
-          </ol>
-        </Card>
-      )}
+                <ul className="space-y-1">
+                  {guidance.observations.map((obs, i) => (
+                    <li key={i} className="text-xs text-[#68736C] flex items-start gap-2 font-medium">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#1B5E3B] mt-1.5 shrink-0" />
+                      <span>{obs}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </Card>
 
-      {/* Safety Precautions */}
-      {guidance.precautions?.length > 0 && (
-        <Card className="p-4 border-amber-200 bg-amber-50/40">
-          <h4 className="text-xs font-bold text-amber-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-            <AlertTriangle className="w-4 h-4 text-amber-700" />
-            {t('guidance.precautions')}
-          </h4>
-          <ul className="space-y-1.5">
-            {guidance.precautions.map((pre, idx) => (
-              <li
-                key={idx}
-                className="text-xs text-amber-950 font-medium flex items-start gap-2"
-              >
-                <span className="text-amber-600 font-bold">•</span>
-                <span>{pre}</span>
-              </li>
-            ))}
-          </ul>
-        </Card>
-      )}
+          {/* Causes */}
+          <Card className="p-4 border-[#E5EAE4] bg-white shadow-2xs space-y-2.5">
+            <span className="text-[10px] font-black text-[#68736C] uppercase tracking-wider block">
+              Identified Agricultural Causes
+            </span>
 
-      {/* Sources & Citations */}
-      {guidance.sources?.length > 0 && (
-        <div className="p-3 rounded-2xl bg-slate-100 text-xs text-slate-600 border border-slate-200">
-          <div className="flex items-center gap-1.5 font-bold text-slate-700 mb-1.5">
-            <BookOpen className="w-4 h-4 text-slate-600" />
-            <span>{t('guidance.sources')}</span>
-          </div>
-          <ul className="space-y-1">
-            {guidance.sources.map((src, i) => (
-              <li key={i} className="text-[11px] text-emerald-800 underline">
-                <a href={src.url || '#'} target="_blank" rel="noreferrer">
-                  {src.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="text-[10px] text-slate-400 mt-2 italic leading-tight">
-            {guidance.disclaimer}
-          </p>
+            <div className="space-y-2">
+              {guidance.possible_causes.map((c, i) => (
+                <div
+                  key={i}
+                  className="p-3 rounded-xl border border-[#E5EAE4] bg-[#F6F8F4] space-y-1"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-black text-xs text-[#1C2520]">{c.cause}</span>
+                    <Badge
+                      variant={c.confidence === 'high' ? 'error' : c.confidence === 'medium' ? 'warning' : 'outline'}
+                      size="sm"
+                    >
+                      {c.confidence_percentage ? `${c.confidence_percentage}% Match` : `${c.confidence} Conf.`}
+                    </Badge>
+                  </div>
+                  <p className="text-[11px] text-[#68736C] leading-snug font-medium">
+                    {c.reasoning}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Card>
         </div>
       )}
 
-      {/* Action Buttons */}
-      <div className="space-y-2 pt-2">
+      {/* Tab 2: Treatment & Next Steps */}
+      {activeTab === 'treatment' && (
+        <div className="space-y-3.5 animate-in fade-in duration-200">
+          <Card className="p-4 border-[#1B5E3B]/30 bg-[#EBF3EE]/50 shadow-2xs space-y-3">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-5 h-5 text-[#258653]" />
+              <h4 className="font-black text-sm text-[#14472C]">
+                Recommended Remedial Interventions
+              </h4>
+            </div>
+
+            <ol className="space-y-2.5">
+              {guidance.next_steps.map((step, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-2.5 text-xs text-[#1C2520] font-semibold bg-white p-3 rounded-xl border border-[#E5EAE4] shadow-2xs"
+                >
+                  <span className="w-5 h-5 rounded-full bg-[#1B5E3B] text-white font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                    {idx + 1}
+                  </span>
+                  <span className="leading-relaxed">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </Card>
+        </div>
+      )}
+
+      {/* Tab 3: Precautions & Disclaimer */}
+      {activeTab === 'prevention' && (
+        <div className="space-y-3.5 animate-in fade-in duration-200">
+          <Card className="p-4 border-[#E9A23B]/30 bg-[#FDF6EC] shadow-2xs space-y-2.5">
+            <div className="flex items-center gap-2 text-[#B87114]">
+              <AlertTriangle className="w-5 h-5 text-[#E9A23B]" />
+              <h4 className="font-black text-sm text-[#1C2520]">
+                Spray Safety & Precautions
+              </h4>
+            </div>
+
+            <ul className="space-y-1.5">
+              {guidance.precautions.map((pre, idx) => (
+                <li key={idx} className="text-xs text-[#1C2520] font-medium flex items-start gap-2">
+                  <span className="text-[#E9A23B] font-bold">•</span>
+                  <span>{pre}</span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+
+          {/* Legal / Scientific Disclaimer */}
+          <div className="p-3 rounded-xl bg-white border border-[#E5EAE4] text-[11px] text-[#68736C] flex items-start gap-2 leading-relaxed">
+            <ShieldCheck className="w-4 h-4 text-[#1B5E3B] shrink-0 mt-0.5" />
+            <p>{guidance.disclaimer}</p>
+          </div>
+        </div>
+      )}
+
+      {/* Bottom Sticky Action Buttons */}
+      <div className="grid grid-cols-2 gap-2 pt-2">
         <Button
           variant="outline"
           size="md"
-          leftIcon={isSaved ? <Check className="w-5 h-5 text-emerald-700" /> : <BookmarkCheck className="w-5 h-5" />}
-          onClick={() => {
-            setIsSaved(true);
-            alert('Case successfully saved in your Farm Records!');
-          }}
-          className="w-full font-bold"
+          onClick={() => navigate('/ask')}
+          leftIcon={<Plus className="w-4 h-4" />}
+          className="w-full text-xs"
         >
-          {isSaved ? '✓ Saved to Farm Records' : t('guidance.save_case_btn')}
+          Ask Another Query
         </Button>
 
         <Button
-          variant="accent"
+          variant="primary"
           size="md"
-          leftIcon={<Headset className="w-5 h-5" />}
-          onClick={() => navigate(`/expert/${id || 'demo-case-1'}`)}
-          className="w-full font-bold shadow-xs"
+          onClick={() => navigate(id ? `/expert/${id}` : '/expert')}
+          leftIcon={<Headset className="w-4 h-4" />}
+          className="w-full text-xs shadow-md"
         >
-          {t('guidance.ask_expert_btn')}
+          Talk to Agronomist
         </Button>
       </div>
     </div>

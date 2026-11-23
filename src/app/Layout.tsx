@@ -6,7 +6,11 @@ import { LanguageSelectorModal } from '../components/LanguageSelectorModal';
 
 export const Layout: React.FC = () => {
   const location = useLocation();
-  const hideBottomNav = location.pathname === '/welcome' || location.pathname === '/language';
+  const hideBottomNav =
+    location.pathname === '/welcome' ||
+    location.pathname === '/language' ||
+    location.pathname === '/splash' ||
+    location.pathname === '/onboarding';
 
   return (
     <div className="mobile-container">

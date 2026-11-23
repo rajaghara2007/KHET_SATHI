@@ -3,7 +3,7 @@ import { corsHeaders } from '../_shared/cors.ts';
 import { KHETSATHI_SYSTEM_PROMPT } from '../_shared/prompts.ts';
 
 const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY');
-const GEMINI_MODEL = Deno.env.get('GEMINI_MODEL') || 'gemini-2.5-flash';
+const GEMINI_MODEL = Deno.env.get('GEMINI_MODEL') || 'gemini-3.8-flash';
 
 serve(async (req: Request) => {
   // Handle CORS preflight

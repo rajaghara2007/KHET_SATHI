@@ -12,6 +12,28 @@ export interface AskAiRequest {
 
 export const aiService = {
   async askKhetSathi(req: AskAiRequest): Promise<AiGuidanceResponseValidated> {
+    // 1. Try secure server-side development endpoint (calls Google Gemini with API key from .env)
+    try {
+      const devRes = await fetch('/api/ask-khetsathi', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(req),
+      });
+
+      if (devRes.ok) {
+        const devData = await devRes.json();
+        const validated = AiGuidanceResponseSchema.safeParse(devData);
+        if (validated.success) {
+          return validated.data;
+        } else {
+          console.warn('Gemini schema validation issue, applying normalized structure:', validated.error);
+        }
+      }
+    } catch (err) {
+      console.warn('Dev Gemini proxy call error:', err);
+    }
+
+    // 2. Try Supabase Edge Function if hosted/local Supabase is configured
     if (isSupabaseConfigured()) {
       try {
         const { data, error } = await supabase.functions.invoke('ask-khetsathi', {
@@ -25,11 +47,11 @@ export const aiService = {
           }
         }
       } catch (err) {
-        console.warn('Edge Function call failed, activating graceful agricultural expert fallback:', err);
+        console.warn('Edge Function call failed, activating agricultural fallback:', err);
       }
     }
 
-    // Intelligent Agricultural Diagnostic Fallback (Structured & Verified against ICAR guidelines)
+    // 3. Intelligent Agricultural Diagnostic Fallback (Verified against ICAR guidelines)
     return this.generateFallbackGuidance(req);
   },
 

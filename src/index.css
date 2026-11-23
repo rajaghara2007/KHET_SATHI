@@ -2,41 +2,107 @@
 
 @layer base {
   :root {
-    --primary: #15803d; /* Emerald green 700 */
-    --primary-dark: #166534; /* Emerald green 800 */
-    --primary-light: #dcfce7; /* Emerald green 100 */
-    --accent: #d97706; /* Amber 600 */
-    --accent-light: #fef3c7; /* Amber 100 */
-    --surface: #ffffff;
-    --background: #f8fafc; /* Slate 50 */
-    --text-primary: #0f172a; /* Slate 900 */
-    --text-secondary: #475569; /* Slate 600 */
+    --primary: #1B5E3B;
+    --primary-dark: #14472C;
+    --primary-light: #EBF3EE;
+    --secondary: #2E8B57;
+    --secondary-light: #E8F5EE;
+    --accent: #A3C76D;
+    --accent-light: #F4F8EE;
+    --bg-light: #F6F8F4;
+    --surface: #FFFFFF;
+    --text-main: #1C2520;
+    --text-muted: #68736C;
+    --border-main: #E5EAE4;
+    --warning: #E9A23B;
+    --warning-light: #FDF6EC;
+    --error: #D9534F;
+    --error-light: #FDF1F0;
+    --success: #258653;
+    --success-light: #EAF5EF;
   }
 
   body {
-    background-color: #f1f5f9;
-    color: var(--text-primary);
-    font-family: 'Mukta', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
+    background-color: #EEF2EB;
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', 'Inter', 'Mukta', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-/* Mobile-first frame for browser testing & responsive display */
+/* 2026 Premium Mobile App Container */
 .mobile-container {
-  max-width: 480px;
+  max-width: 430px;
   min-height: 100dvh;
   margin-left: auto;
   margin-right: auto;
-  background-color: #ffffff;
+  background-color: #F6F8F4;
   position: relative;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 20px 40px -15px rgba(27, 94, 59, 0.12), 0 0 0 1px rgba(229, 234, 228, 0.8);
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
 }
 
-/* Ensure minimum touch targets of 48px for agricultural mobile usability */
+@media (max-width: 440px) {
+  .mobile-container {
+    max-width: 100%;
+    box-shadow: none;
+    border: none;
+  }
+}
+
+/* Touch targets: 48px min size for farmer accessibility */
 .touch-target {
   min-height: 48px;
   min-width: 48px;
+}
+/* Custom modern subtle animations */
+@keyframes pulse-gentle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.04); opacity: 0.9; }
+}
+
+@keyframes scan-laser {
+  0% { top: 0%; opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { top: 100%; opacity: 0.8; }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 2.5s infinite ease-in-out;
+}
+
+.animate-scan-laser {
+  animation: scan-laser 2s infinite ease-in-out alternate;
+}
+
+/* Glassmorphism surfaces */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-surface-dark {
+  background: rgba(27, 94, 59, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Hide scrollbar while preserving scroll functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

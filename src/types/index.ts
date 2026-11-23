@@ -1,4 +1,4 @@
-export type LanguageCode = 'en' | 'hi' | 'gu' | 'mr';
+export type LanguageCode = 'en' | 'hi' | 'gu' | 'mr' | 'pa' | 'bn' | 'ta' | 'te';
 
 export interface Crop {
   id: string;
@@ -8,8 +8,13 @@ export interface Crop {
     hi: string;
     gu: string;
     mr: string;
+    pa?: string;
+    bn?: string;
+    ta?: string;
+    te?: string;
   };
   icon: string;
+  image?: string;
   category: 'cereal' | 'pulse' | 'oilseed' | 'commercial' | 'vegetable' | 'fruit';
 }
 
@@ -30,7 +35,12 @@ export interface Farm {
   name: string;
   area_acres: number;
   location: string;
-  created_at: string;
+  crop_name?: string;
+  growth_stage?: string;
+  sowing_date?: string;
+  expected_harvest?: string;
+  status?: 'active' | 'harvested';
+  created_at?: string;
 }
 
 export interface CaseMessage {
@@ -59,6 +69,7 @@ export interface CropCase {
 export interface AiPossibleCause {
   cause: string;
   confidence: 'low' | 'medium' | 'high';
+  confidence_percentage?: number;
   reasoning: string;
 }
 
@@ -100,10 +111,7 @@ export interface ExpertRequest {
   id: string;
   user_id: string;
   case_id: string;
-  case_title?: string;
-  crop_name?: string;
   farmer_note: string;
   status: 'pending' | 'in_review' | 'answered';
-  expert_response?: string;
   created_at: string;
 }

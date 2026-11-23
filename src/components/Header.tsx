@@ -8,43 +8,54 @@ export const Header: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
-  const { language, setIsLangModalOpen } = useAppStore();
+  const { language, setIsLangModalOpen, selectedCrop } = useAppStore();
 
   const isRoot = location.pathname === '/' || location.pathname === '/dashboard';
-  const isAuth = location.pathname === '/welcome';
+  const isAuth = location.pathname === '/welcome' || location.pathname === '/language' || location.pathname === '/splash' || location.pathname === '/onboarding';
 
   const languageLabels: Record<string, string> = {
     en: 'English',
     hi: 'हिन्दी',
     gu: 'ગુજરાતી',
     mr: 'मराठी',
+    pa: 'ਪੰਜਾਬੀ',
+    bn: 'বাংলা',
+    ta: 'தமிழ்',
+    te: 'తెలుగు',
   };
 
+  if (location.pathname === '/splash') return null;
+
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5EAE4] px-4 py-2.5 flex items-center justify-between">
       <div className="flex items-center gap-2">
         {!isRoot && !isAuth && (
           <button
             onClick={() => navigate(-1)}
             aria-label={t('common.back')}
-            className="touch-target p-2 -ml-2 rounded-lg text-slate-700 hover:bg-slate-100 active:bg-slate-200 transition-colors"
+            className="touch-target p-2 -ml-2 rounded-xl text-[#1C2520] hover:bg-[#F6F8F4] active:bg-[#EBF3EE] transition-colors cursor-pointer"
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
           </button>
         )}
-        <div 
+        <div
           onClick={() => navigate('/dashboard')}
-          className="flex items-center gap-2 cursor-pointer"
+          className="flex items-center gap-2.5 cursor-pointer select-none group"
         >
-          <div className="w-9 h-9 rounded-xl bg-emerald-700 flex items-center justify-center text-white shadow-xs">
-            <Sprout className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-xl bg-[#1B5E3B] flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
+            <Sprout className="w-5 h-5 text-[#A3C76D]" />
           </div>
           <div>
-            <h1 className="font-extrabold text-lg leading-tight text-emerald-900 tracking-tight">
-              {t('app_name')}
-            </h1>
-            <p className="text-[10px] text-emerald-700 font-medium -mt-0.5">
-              AI Kisan Sahayak
+            <div className="flex items-center gap-1.5">
+              <h1 className="font-black text-base leading-tight text-[#14472C] tracking-tight">
+                KhetSathi
+              </h1>
+              <span className="px-1.5 py-0.2 rounded text-[9px] font-extrabold bg-[#EBF3EE] text-[#1B5E3B] border border-[#1B5E3B]/20">
+                PRO
+              </span>
+            </div>
+            <p className="text-[10px] text-[#2E8B57] font-semibold -mt-0.5">
+              {selectedCrop ? `${selectedCrop.names.en} Advisory` : 'AI Kisan Sahayak'}
             </p>
           </div>
         </div>
@@ -52,10 +63,10 @@ export const Header: React.FC = () => {
 
       <button
         onClick={() => setIsLangModalOpen(true)}
-        className="touch-target flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 active:bg-emerald-200 transition-colors"
+        className="touch-target flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F6F8F4] border border-[#E5EAE4] text-[#14472C] text-xs font-bold hover:bg-[#EBF3EE] active:bg-[#E8F5EE] transition-colors cursor-pointer shadow-2xs"
       >
-        <Globe className="w-3.5 h-3.5 text-emerald-700" />
-        <span>{languageLabels[language] || 'Language'}</span>
+        <Globe className="w-3.5 h-3.5 text-[#2E8B57]" />
+        <span>{languageLabels[language] || 'English'}</span>
       </button>
     </header>
   );

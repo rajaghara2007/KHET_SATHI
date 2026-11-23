@@ -13,7 +13,7 @@ export const SourceCitationSchema = z.object({
 
 export const AiGuidanceResponseSchema = z.object({
   status: z.enum(['needs_more_info', 'answered']),
-  language: z.enum(['en', 'hi', 'gu', 'mr']),
+  language: z.enum(['en', 'hi', 'gu', 'mr', 'pa', 'bn', 'ta', 'te']),
   summary: z.string().min(1),
   observations: z.array(z.string()).default([]),
   possible_causes: z.array(PossibleCauseSchema),
