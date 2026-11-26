@@ -6,15 +6,16 @@ import { LanguageSelectorModal } from '../components/LanguageSelectorModal';
 
 export const Layout: React.FC = () => {
   const location = useLocation();
+  const isSplash = location.pathname === '/' || location.pathname === '/splash';
   const hideBottomNav =
+    isSplash ||
     location.pathname === '/welcome' ||
     location.pathname === '/language' ||
-    location.pathname === '/splash' ||
     location.pathname === '/onboarding';
 
   return (
     <div className="mobile-container">
-      <Header />
+      {!isSplash && <Header />}
       <main className="flex-1 flex flex-col overflow-y-auto">
         <Outlet />
       </main>

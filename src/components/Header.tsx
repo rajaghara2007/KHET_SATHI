@@ -24,7 +24,7 @@ export const Header: React.FC = () => {
     te: 'తెలుగు',
   };
 
-  if (location.pathname === '/splash') return null;
+  if (location.pathname === '/splash' || location.pathname === '/') return null;
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5EAE4] px-4 py-2.5 flex items-center justify-between">

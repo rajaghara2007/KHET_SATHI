@@ -22,8 +22,8 @@ export const AppRoutes: React.FC = () => {
   return (
     <Routes>
       <Route element={<Layout />}>
-        {/* Default route opens Dashboard (or redirects to /welcome if unauthenticated) */}
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        {/* Default route renders SplashScreen first, which transitions to Login (/welcome) */}
+        <Route path="/" element={<SplashScreen />} />
         <Route path="/splash" element={<SplashScreen />} />
         <Route path="/onboarding" element={<OnboardingScreen />} />
         <Route path="/welcome" element={<AuthScreen />} />
