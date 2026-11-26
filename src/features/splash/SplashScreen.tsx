@@ -7,7 +7,7 @@ export const SplashScreen: React.FC = () => {
   const [imgLoaded, setImgLoaded] = useState(false);
 
   useEffect(() => {
-    // Automatically transition to the Login screen (/welcome) after 2.5 seconds
+    // Automatically transition to the Login screen (/welcome) after 2.6 seconds
     const timer = setTimeout(() => {
       navigate('/welcome');
     }, 2600);
@@ -22,9 +22,9 @@ export const SplashScreen: React.FC = () => {
   return (
     <div
       onClick={handleSkip}
-      className="relative flex-1 w-full min-h-[100dvh] flex flex-col justify-between overflow-hidden cursor-pointer select-none bg-[#F2F7ED]"
+      className="relative flex-1 w-full min-h-[100dvh] flex flex-col justify-between overflow-hidden cursor-pointer select-none bg-[#0A3925]"
     >
-      {/* 1. Full-bleed background from the official user mockup */}
+      {/* 1. Full-bleed background from official mockup (cleaned: no static duplicate text) */}
       <img
         src="/splash-bg.jpg"
         alt="KhetSathi Splash"
@@ -32,29 +32,11 @@ export const SplashScreen: React.FC = () => {
         className="absolute inset-0 w-full h-full object-cover object-top z-0 pointer-events-none"
       />
 
-      {/* 2. Top Status Bar placeholder matching 9:41 mockup */}
-      <div className="relative z-10 w-full px-6 pt-3 flex items-center justify-between text-[#1C2520] font-semibold text-xs opacity-90">
-        <span>9:41</span>
-        <div className="flex items-center gap-1.5">
-          {/* Signal bars */}
-          <span className="flex items-end gap-0.5 h-3">
-            <span className="w-0.5 h-1 bg-[#1C2520] rounded-xs" />
-            <span className="w-0.5 h-1.5 bg-[#1C2520] rounded-xs" />
-            <span className="w-0.5 h-2 bg-[#1C2520] rounded-xs" />
-            <span className="w-0.5 h-2.5 bg-[#1C2520] rounded-xs" />
-          </span>
-          {/* Wifi */}
-          <span className="text-[10px]">📶</span>
-          {/* Battery */}
-          <div className="w-5 h-2.5 border border-[#1C2520] rounded-xs p-0.5 flex items-center">
-            <div className="w-full h-full bg-[#1C2520] rounded-2xs" />
-          </div>
-        </div>
-      </div>
+      {/* 2. Top spacer (mockup image already includes status bar & header) */}
+      <div className="relative z-10 w-full h-12" />
 
-      {/* 3. Middle Area - allows full visibility of the farmer looking at sunrise and "Grow Smarter Farm Better" */}
+      {/* 3. Middle Area - SVG fallback shown only while image is downloading */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-start pt-6">
-        {/* If image takes a moment to load, crisp CSS/SVG backup rendered here */}
         {!imgLoaded && (
           <div className="flex flex-col items-center text-center space-y-2 mt-4 animate-in fade-in">
             {/* Logo Icon */}
@@ -80,29 +62,29 @@ export const SplashScreen: React.FC = () => {
         )}
       </div>
 
-      {/* 4. Bottom Card with active rotating spinner & Powered by KhetSathi */}
-      <div className="relative z-10 w-full pt-6 pb-6 px-4 flex flex-col items-center text-center">
-        {/* Live Animated Conic Spinner matching mockup position */}
-        <div className="relative w-11 h-11 flex items-center justify-center mb-2.5">
-          <div className="w-10 h-10 rounded-full border-3 border-emerald-500/25 border-t-[#34D399] border-r-[#34D399] animate-spin" />
+      {/* 4. Bottom Active Controls: Clean animated spinner & branding on pristine dark green card */}
+      <div className="relative z-10 w-full pb-7 pt-2 px-4 flex flex-col items-center text-center">
+        {/* Crisp animated rotating spinner */}
+        <div className="relative w-10 h-10 flex items-center justify-center mb-2">
+          <div className="w-9 h-9 rounded-full border-[3px] border-emerald-400/20 border-t-[#34D399] border-r-[#34D399] animate-spin" />
         </div>
 
-        {/* Loading text with gentle pulse */}
-        <span className="text-xs font-semibold text-white/95 tracking-wider mb-5 drop-shadow-xs">
+        {/* Crisp Loading text */}
+        <span className="text-[13px] font-semibold text-white/95 tracking-wide mb-4 drop-shadow-xs">
           Loading...
         </span>
 
-        {/* Footer */}
-        <div className="flex items-center justify-center gap-2 text-[11px] text-white/70 font-medium mb-3">
-          <span className="w-10 h-px bg-white/30" />
+        {/* Crisp Powered by KhetSathi footer */}
+        <div className="flex items-center justify-center gap-2 text-[11px] text-white/75 font-medium mb-3">
+          <span className="w-12 h-px bg-white/20" />
           <span className="flex items-center gap-1">
             Powered by <span className="text-[#A3C76D]">🍃</span> <strong className="text-white font-bold">KhetSathi</strong>
           </span>
-          <span className="w-10 h-px bg-white/30" />
+          <span className="w-12 h-px bg-white/20" />
         </div>
 
-        {/* iOS Home Indicator Bar */}
-        <div className="w-32 h-1 bg-white/60 rounded-full mx-auto" />
+        {/* Clean iOS / Android Home Indicator Bar */}
+        <div className="w-32 h-1 bg-white/50 rounded-full mx-auto" />
       </div>
     </div>
   );
