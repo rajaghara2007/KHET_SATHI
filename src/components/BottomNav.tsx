@@ -62,17 +62,17 @@ export const BottomNav: React.FC = () => {
           {({ isActive }) => (
             <>
               <div
-                className={`w-13 h-13 rounded-2xl flex items-center justify-center transition-all duration-200 shadow-md ${
+                className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-200 shadow-md ${
                   isActive
-                    ? 'bg-[#14472C] text-[#A3C76D] ring-4 ring-[#EBF3EE] scale-105'
-                    : 'bg-[#1B5E3B] text-white hover:bg-[#14472C] ring-4 ring-white shadow-[#1B5E3B]/25'
+                    ? 'bg-[#072C1A] text-[#A3C76D] ring-4 ring-[#EBF3EE] scale-105'
+                    : 'bg-[#0D472B] text-white hover:bg-[#072C1A] ring-4 ring-white shadow-[#0D472B]/30'
                 }`}
               >
-                <Sparkles className="w-6 h-6 stroke-[2.2]" />
+                <Sparkles className="w-5 h-5 text-[#A3C76D] stroke-[2.2]" />
               </div>
               <span
                 className={`text-[10px] mt-1 tracking-tight font-extrabold ${
-                  isActive ? 'text-[#1B5E3B]' : 'text-[#68736C]'
+                  isActive ? 'text-[#0D472B]' : 'text-[#68736C]'
                 }`}
               >
                 Ask AI
