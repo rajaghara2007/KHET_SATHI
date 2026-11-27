@@ -137,10 +137,11 @@ export const GuidanceScreen: React.FC = () => {
 
         <button
           onClick={handleReadAloud}
-          className={`touch-target px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold transition-all shadow-xs cursor-pointer ${isSpeaking
-            ? 'bg-[#E9A23B] text-white animate-pulse'
-            : 'bg-[#EBF3EE] text-[#1B5E3B] hover:bg-[#D9EADF] border border-[#1B5E3B]/20'
-            }`}
+          className={`touch-target px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold transition-all shadow-xs cursor-pointer ${
+            isSpeaking
+              ? 'bg-[#E9A23B] text-white animate-pulse'
+              : 'bg-[#EBF3EE] text-[#1B5E3B] hover:bg-[#D9EADF] border border-[#1B5E3B]/20'
+          }`}
         >
           {isSpeaking ? (
             <>
@@ -165,10 +166,11 @@ export const GuidanceScreen: React.FC = () => {
             key={tab.id}
             type="button"
             onClick={() => setActiveTab(tab.id as any)}
-            className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${activeTab === tab.id
-              ? 'bg-[#1B5E3B] text-white shadow-xs'
-              : 'text-[#68736C] hover:text-[#1C2520]'
-              }`}
+            className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+              activeTab === tab.id
+                ? 'bg-[#1B5E3B] text-white shadow-xs'
+                : 'text-[#68736C] hover:text-[#1C2520]'
+            }`}
           >
             {tab.label}
           </button>

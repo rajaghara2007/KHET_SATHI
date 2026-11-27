@@ -9,11 +9,9 @@ export const Layout: React.FC = () => {
   const isSplash = location.pathname === '/' || location.pathname === '/splash';
   const isDashboard = location.pathname === '/dashboard';
   const isHistory = location.pathname === '/history';
-  const isDamage = location.pathname === '/damage';
-  const hideHeader = isSplash || isDashboard || isHistory || isDamage;
+  const hideHeader = isSplash || isDashboard || isHistory;
   const hideBottomNav =
     isSplash ||
-    isDamage ||
     location.pathname === '/welcome' ||
     location.pathname === '/language' ||
     location.pathname === '/onboarding';
