@@ -9,48 +9,38 @@ export const BottomNav: React.FC = () => {
         {/* 1. Home */}
         <NavLink
           to="/dashboard"
-          className={({ isActive }) =>
-            `flex flex-col items-center justify-center touch-target transition-all duration-150 ${
-              isActive
-                ? 'text-[#1B5E3B] font-extrabold'
-                : 'text-[#68736C] hover:text-[#1C2520]'
-            }`
-          }
+          className="flex flex-col items-center justify-center touch-target"
         >
           {({ isActive }) => (
-            <>
-              <div className="relative">
-                <Home className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
-                {isActive && (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#1B5E3B]" />
-                )}
-              </div>
-              <span className="text-[10px] mt-1 tracking-tight font-medium">Home</span>
-            </>
+            <div
+              className={`flex flex-col items-center justify-center transition-all duration-150 ${
+                isActive
+                  ? 'bg-[#EAF5EE] text-[#1B5E3B] font-extrabold px-3 py-1 rounded-2xl'
+                  : 'text-[#68736C] hover:text-[#1C2520] px-3 py-1'
+              }`}
+            >
+              <Home className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
+              <span className="text-[10px] mt-0.5 tracking-tight font-medium">Home</span>
+            </div>
           )}
         </NavLink>
 
         {/* 2. My Farms */}
         <NavLink
           to="/records"
-          className={({ isActive }) =>
-            `flex flex-col items-center justify-center touch-target transition-all duration-150 ${
-              isActive
-                ? 'text-[#1B5E3B] font-extrabold'
-                : 'text-[#68736C] hover:text-[#1C2520]'
-            }`
-          }
+          className="flex flex-col items-center justify-center touch-target"
         >
           {({ isActive }) => (
-            <>
-              <div className="relative">
-                <Sprout className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
-                {isActive && (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#1B5E3B]" />
-                )}
-              </div>
-              <span className="text-[10px] mt-1 tracking-tight font-medium">My Farms</span>
-            </>
+            <div
+              className={`flex flex-col items-center justify-center transition-all duration-150 ${
+                isActive
+                  ? 'bg-[#EAF5EE] text-[#1B5E3B] font-extrabold px-3 py-1 rounded-2xl'
+                  : 'text-[#68736C] hover:text-[#1C2520] px-3 py-1'
+              }`}
+            >
+              <Sprout className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
+              <span className="text-[10px] mt-0.5 tracking-tight font-medium">My Farms</span>
+            </div>
           )}
         </NavLink>
 
@@ -84,48 +74,38 @@ export const BottomNav: React.FC = () => {
         {/* 4. History */}
         <NavLink
           to="/history"
-          className={({ isActive }) =>
-            `flex flex-col items-center justify-center touch-target transition-all duration-150 ${
-              isActive
-                ? 'text-[#1B5E3B] font-extrabold'
-                : 'text-[#68736C] hover:text-[#1C2520]'
-            }`
-          }
+          className="flex flex-col items-center justify-center touch-target"
         >
           {({ isActive }) => (
-            <>
-              <div className="relative">
-                <Clock className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
-                {isActive && (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#1B5E3B]" />
-                )}
-              </div>
-              <span className="text-[10px] mt-1 tracking-tight font-medium">History</span>
-            </>
+            <div
+              className={`flex flex-col items-center justify-center transition-all duration-150 ${
+                isActive
+                  ? 'bg-[#EAF5EE] text-[#1B5E3B] font-extrabold px-3 py-1 rounded-2xl'
+                  : 'text-[#68736C] hover:text-[#1C2520] px-3 py-1'
+              }`}
+            >
+              <Clock className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
+              <span className="text-[10px] mt-0.5 tracking-tight font-medium">History</span>
+            </div>
           )}
         </NavLink>
 
         {/* 5. Profile */}
         <NavLink
           to="/settings"
-          className={({ isActive }) =>
-            `flex flex-col items-center justify-center touch-target transition-all duration-150 ${
-              isActive
-                ? 'text-[#1B5E3B] font-extrabold'
-                : 'text-[#68736C] hover:text-[#1C2520]'
-            }`
-          }
+          className="flex flex-col items-center justify-center touch-target"
         >
           {({ isActive }) => (
-            <>
-              <div className="relative">
-                <User className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
-                {isActive && (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#1B5E3B]" />
-                )}
-              </div>
-              <span className="text-[10px] mt-1 tracking-tight font-medium">Profile</span>
-            </>
+            <div
+              className={`flex flex-col items-center justify-center transition-all duration-150 ${
+                isActive
+                  ? 'bg-[#EAF5EE] text-[#1B5E3B] font-extrabold px-3 py-1 rounded-2xl'
+                  : 'text-[#68736C] hover:text-[#1C2520] px-3 py-1'
+              }`}
+            >
+              <User className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
+              <span className="text-[10px] mt-0.5 tracking-tight font-medium">Profile</span>
+            </div>
           )}
         </NavLink>
       </div>
