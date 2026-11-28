@@ -19,7 +19,6 @@ export const PhoneShell: React.FC<PhoneShellProps> = ({ children }) => {
   const hideBottomNav =
     path === '/login' ||
     path === '/scan' ||
-    path === '/diagnosis' ||
     path === '/report' ||
     path === '/experts' ||
     isPlotDetail;
