@@ -15,6 +15,7 @@ export const PhoneShell: React.FC<PhoneShellProps> = ({ children }) => {
   // Rule: Scan (/scan), Diagnosis (/diagnosis), Report (/report), Experts (/experts),
   // Plot Detail (/farms/:plotId) and Login (/login) hide BottomNav
   const isPlotDetail = path.startsWith('/farms/') && path !== '/farms';
+  const isChat = path === '/ask';
   const hideBottomNav =
     path === '/login' ||
     path === '/scan' ||
@@ -32,8 +33,8 @@ export const PhoneShell: React.FC<PhoneShellProps> = ({ children }) => {
 
         {/* Scrollable Content View */}
         <main
-          className={`flex-1 overflow-y-auto overflow-x-hidden no-scrollbar flex flex-col ${
-            hideBottomNav ? 'pb-6' : 'pb-28'
+          className={`flex-1 overflow-x-hidden no-scrollbar flex flex-col ${
+            isChat ? 'overflow-hidden pb-0' : hideBottomNav ? 'overflow-y-auto pb-6' : 'overflow-y-auto pb-28'
           }`}
         >
           {children}
