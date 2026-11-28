@@ -1,26 +1,34 @@
 import React from 'react';
 
-interface SkeletonProps {
+export interface SkeletonProps {
   className?: string;
-  variant?: 'text' | 'circular' | 'rectangular' | 'card';
+  rounded?: 'card' | '14' | 'pill' | 'full' | 'md' | 'sm';
+  width?: string | number;
+  height?: string | number;
 }
 
 export const Skeleton: React.FC<SkeletonProps> = ({
   className = '',
-  variant = 'rectangular',
+  rounded = 'md',
+  width,
+  height,
 }) => {
-  const variantStyles = {
-    text: 'h-4 w-full rounded-md',
-    circular: 'rounded-full',
-    rectangular: 'rounded-xl',
-    card: 'h-32 w-full rounded-2xl',
-  };
+  const roundedStyles = {
+    card: 'rounded-card',
+    '14': 'rounded-14',
+    pill: 'rounded-pill',
+    full: 'rounded-full',
+    md: 'rounded-xl',
+    sm: 'rounded-lg',
+  }[rounded];
 
   return (
     <div
-      className={`relative overflow-hidden bg-slate-200/70 ${variantStyles[variant]} ${className}`}
-    >
-      <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent animate-[shimmer_1.5s_infinite]" />
-    </div>
+      className={`bg-[#E5EBE3]/70 animate-pulse ${roundedStyles} ${className}`}
+      style={{
+        width: typeof width === 'number' ? `${width}px` : width,
+        height: typeof height === 'number' ? `${height}px` : height,
+      }}
+    />
   );
 };

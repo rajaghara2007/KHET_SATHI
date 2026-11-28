@@ -2,8 +2,19 @@ import React from 'react';
 
 export interface BadgeProps {
   children: React.ReactNode;
-  variant?: 'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'error' | 'outline' | 'neutral';
-  size?: 'sm' | 'md' | 'lg';
+  variant?:
+    | 'forest'
+    | 'banana'
+    | 'success'
+    | 'warning'
+    | 'danger'
+    | 'info'
+    | 'neutral'
+    | 'primary'
+    | 'accent'
+    | 'outline'
+    | 'error';
+  size?: 'sm' | 'md';
   icon?: React.ReactNode;
   className?: string;
 }
@@ -15,28 +26,40 @@ export const Badge: React.FC<BadgeProps> = ({
   icon,
   className = '',
 }) => {
-  const variantStyles = {
-    primary: 'bg-[#EBF3EE] text-[#1B5E3B] border border-[#1B5E3B]/20 font-bold',
-    secondary: 'bg-[#E8F5EE] text-[#2E8B57] border border-[#2E8B57]/20 font-bold',
-    accent: 'bg-[#F4F8EE] text-[#1B5E3B] border border-[#A3C76D] font-bold',
-    success: 'bg-[#EAF5EF] text-[#258653] border border-[#258653]/30 font-bold',
-    warning: 'bg-[#FDF6EC] text-[#B87114] border border-[#E9A23B]/30 font-bold',
-    error: 'bg-[#FDF1F0] text-[#D9534F] border border-[#D9534F]/30 font-bold',
-    outline: 'bg-transparent text-[#68736C] border border-[#E5EAE4] font-semibold',
-    neutral: 'bg-white text-[#1C2520] border border-[#E5EAE4] font-medium shadow-2xs',
-  };
+  const sizeStyles = size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-caption';
 
-  const sizeStyles = {
-    sm: 'px-2 py-0.5 text-[10px] rounded-md gap-1',
-    md: 'px-2.5 py-1 text-xs rounded-lg gap-1.5',
-    lg: 'px-3 py-1.5 text-sm rounded-xl gap-2',
+  const variantStyles: Record<
+    | 'forest'
+    | 'banana'
+    | 'success'
+    | 'warning'
+    | 'danger'
+    | 'info'
+    | 'neutral'
+    | 'primary'
+    | 'accent'
+    | 'outline'
+    | 'error',
+    string
+  > = {
+    forest: 'bg-forest text-leaf border border-leaf/30',
+    banana: 'bg-banana/20 text-[#854D0E] border border-banana/50',
+    success: 'bg-tint-success text-green border border-[#C7E5D0]',
+    warning: 'bg-tint-warning text-[#9A6B00] border border-[#FDE397]',
+    danger: 'bg-tint-danger text-[#C53030] border border-[#F7BEB5]',
+    info: 'bg-tint-info text-[#1D4ED8] border border-[#BFDBFE]',
+    neutral: 'bg-card border border-[#E5EBE3] text-muted',
+    primary: 'bg-forest text-card border border-forest/30',
+    accent: 'bg-banana/25 text-[#854D0E] border border-banana/50',
+    outline: 'bg-transparent border border-muted/40 text-muted',
+    error: 'bg-tint-danger text-[#C53030] border border-[#F7BEB5]',
   };
 
   return (
     <span
-      className={`inline-flex items-center tracking-tight transition-colors ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
+      className={`rounded-pill font-semibold inline-flex items-center gap-1 select-none shrink-0 ${sizeStyles} ${variantStyles[variant]} ${className}`}
     >
-      {icon && <span className="shrink-0 flex items-center">{icon}</span>}
+      {icon && <span className="shrink-0">{icon}</span>}
       <span>{children}</span>
     </span>
   );
