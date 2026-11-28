@@ -20,7 +20,6 @@ export const PhoneShell: React.FC<PhoneShellProps> = ({ children }) => {
     path === '/login' ||
     path === '/scan' ||
     path === '/report' ||
-    path === '/experts' ||
     isPlotDetail;
 
   return (
