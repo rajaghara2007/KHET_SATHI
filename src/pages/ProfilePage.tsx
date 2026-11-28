@@ -10,6 +10,7 @@ import {
   Button,
 } from '../components';
 import { currentUser, mockPlots } from '../data/mock';
+import { useAuth } from '../hooks/useAuth';
 import {
   Settings,
   Check,
@@ -28,6 +29,7 @@ import {
 
 export const ProfilePage: React.FC = () => {
   const navigate = useNavigate();
+  const { logout } = useAuth();
 
   // Settings states
   const [selectedLanguage, setSelectedLanguage] = useState<string>('हिन्दी');
@@ -436,6 +438,7 @@ export const ProfilePage: React.FC = () => {
                 variant="secondary"
                 className="flex-1 text-caption h-10 bg-tint-danger text-[#DC2626] border border-[#F7BEB5] font-bold"
                 onClick={() => {
+                  logout();
                   setIsLogoutDialogOpen(false);
                   navigate('/login');
                 }}

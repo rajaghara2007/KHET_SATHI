@@ -1,8 +1,8 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './Layout';
+import { ProtectedRoute } from './ProtectedRoute';
 
-// Empty Route Placeholders matching prompt specification
 import { HomePage } from '../pages/HomePage';
 import { LoginPage } from '../pages/LoginPage';
 import { AskPage } from '../pages/AskPage';
@@ -20,21 +20,91 @@ export const AppRoutes: React.FC = () => {
   return (
     <Routes>
       <Route element={<Layout />}>
-        {/* Foundation Routes */}
-        <Route path="/" element={<HomePage />} />
+        {/* Public Login & Showcase Routes */}
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/ask" element={<AskPage />} />
-        <Route path="/scan" element={<ScanPage />} />
-        <Route path="/diagnosis" element={<DiagnosisPage />} />
-        <Route path="/farms" element={<FarmsPage />} />
-        <Route path="/farms/:plotId" element={<PlotDetailPage />} />
-        <Route path="/history" element={<HistoryPage />} />
-        <Route path="/report" element={<ReportPage />} />
-        <Route path="/experts" element={<ExpertsPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
-
-        {/* Component Showcase & Verification Route */}
         <Route path="/dev/components" element={<ComponentsDevPage />} />
+
+        {/* Protected App Routes (Redirect to /login if unauthenticated) */}
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <HomePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/ask"
+          element={
+            <ProtectedRoute>
+              <AskPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/scan"
+          element={
+            <ProtectedRoute>
+              <ScanPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/diagnosis"
+          element={
+            <ProtectedRoute>
+              <DiagnosisPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/farms"
+          element={
+            <ProtectedRoute>
+              <FarmsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/farms/:plotId"
+          element={
+            <ProtectedRoute>
+              <PlotDetailPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/history"
+          element={
+            <ProtectedRoute>
+              <HistoryPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/report"
+          element={
+            <ProtectedRoute>
+              <ReportPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/experts"
+          element={
+            <ProtectedRoute>
+              <ExpertsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <ProfilePage />
+            </ProtectedRoute>
+          }
+        />
 
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
