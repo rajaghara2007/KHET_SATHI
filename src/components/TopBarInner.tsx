@@ -38,7 +38,7 @@ export const TopBarInner: React.FC<TopBarInnerProps> = ({
       </button>
 
       {/* Center: One-line Centered Title */}
-      <h2 className="text-section font-semibold text-ink text-center flex-1 px-3 truncate select-none">
+      <h2 className="text-[15px] sm:text-section font-bold text-ink text-center flex-1 px-2 whitespace-nowrap truncate select-none">
         {title}
       </h2>
 
