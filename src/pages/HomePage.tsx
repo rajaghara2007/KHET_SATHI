@@ -205,17 +205,18 @@ export const HomePage: React.FC = () => {
             {/* 3. Weather Card */}
             <Card className="space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5 min-w-0">
+                <div className="flex items-center gap-2 min-w-0">
                   <IconTile
                     size="sm"
                     tone="banana"
                     icon={<Sun size={18} className="text-[#854D0E]" />}
+                    className="shrink-0"
                   />
-                  <span className="text-card-title font-semibold text-ink truncate">
+                  <span className="text-[13px] font-bold text-ink whitespace-nowrap">
                     {mockWeather.temp} {mockWeather.condition} · {currentUser.location.split(',')[0]}
                   </span>
                 </div>
-                <Badge variant="success" className="shrink-0">
+                <Badge variant="success" size="sm" className="shrink-0 text-[11px] px-2 py-0.5 font-bold">
                   Ideal for Spraying
                 </Badge>
               </div>
@@ -282,38 +283,35 @@ export const HomePage: React.FC = () => {
                 </p>
               </div>
 
-              {/* 3 Small Secondary Action Buttons */}
+              {/* 3 Small Secondary Action Buttons - Clean Rounded-2xl Glassmorphic Tiles */}
               <div className="grid grid-cols-3 gap-2">
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  icon={<Camera size={14} />}
+                <button
+                  type="button"
                   onClick={() => navigate('/scan')}
-                  className="bg-white/20 text-white hover:bg-white/30 border border-white/20 text-[11px] font-bold px-1.5 sm:px-2 whitespace-nowrap [&>span:first-child]:mr-1.5 shadow-2xs"
+                  className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 py-3 px-2 flex items-center justify-center gap-1.5 text-white text-[11px] font-bold whitespace-nowrap active:scale-[0.97] transition-all shadow-2xs cursor-pointer select-none"
                 >
-                  Photo Scan
-                </Button>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  icon={<Mic size={14} />}
+                  <Camera size={14} className="shrink-0" />
+                  <span>Photo Scan</span>
+                </button>
+                <button
+                  type="button"
                   onClick={() => navigate('/ask')}
-                  className="bg-white/20 text-white hover:bg-white/30 border border-white/20 text-[11px] font-bold px-1.5 sm:px-2 whitespace-nowrap [&>span:first-child]:mr-1.5 shadow-2xs"
+                  className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 py-3 px-2 flex items-center justify-center gap-1.5 text-white text-[11px] font-bold whitespace-nowrap active:scale-[0.97] transition-all shadow-2xs cursor-pointer select-none"
                 >
-                  Voice
-                </Button>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  icon={<MessageSquare size={14} />}
+                  <Mic size={14} className="shrink-0" />
+                  <span>Voice</span>
+                </button>
+                <button
+                  type="button"
                   onClick={() => navigate('/ask')}
-                  className="bg-white/20 text-white hover:bg-white/30 border border-white/20 text-[11px] font-bold px-1.5 sm:px-2 whitespace-nowrap [&>span:first-child]:mr-1.5 shadow-2xs"
+                  className="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 py-3 px-2 flex items-center justify-center gap-1.5 text-white text-[11px] font-bold whitespace-nowrap active:scale-[0.97] transition-all shadow-2xs cursor-pointer select-none"
                 >
-                  Type
-                </Button>
+                  <MessageSquare size={14} className="shrink-0" />
+                  <span>Type</span>
+                </button>
               </div>
 
-              {/* The ONLY Primary Button on Screen */}
+              {/* The ONLY Primary Button on Screen - Subtle Warm Gradient CTA */}
               <div className="pt-0.5">
                 <Button
                   variant="primary"
@@ -321,7 +319,7 @@ export const HomePage: React.FC = () => {
                   icon={<ArrowRight size={18} />}
                   iconPosition="right"
                   onClick={() => navigate('/ask')}
-                  className="font-bold shadow-soft"
+                  className="bg-gradient-to-r from-[#F5C83B] to-[#F0BD24] hover:brightness-105 font-bold shadow-[0_8px_20px_-6px_rgba(245,200,59,0.35)] active:scale-[0.98] transition-all duration-200"
                 >
                   Ask Now →
                 </Button>
