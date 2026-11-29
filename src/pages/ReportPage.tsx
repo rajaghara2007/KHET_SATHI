@@ -731,7 +731,7 @@ export const ReportPage: React.FC = () => {
 
       {/* Plot Selection Bottom Sheet */}
       {isPlotSheetOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end animate-fadeIn">
+        <div className="fixed inset-0 max-w-[390px] mx-auto z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end animate-fadeIn">
           <div className="flex-1" onClick={() => setIsPlotSheetOpen(false)} />
           <div className="bg-card rounded-t-28 p-5 text-ink space-y-4 shadow-2xl border-t border-[#E5EBE3]">
             <div className="w-10 h-1 bg-muted/30 rounded-pill mx-auto mb-1" />

@@ -24,6 +24,12 @@ export const ScanPage: React.FC = () => {
   const [isSheetOpen, setIsSheetOpen] = useState<boolean>(false);
   const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
   const [analysisProgress, setAnalysisProgress] = useState<number>(0);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
 
   // Shutter action triggering 1.5s analysis overlay
   const handleShutterClick = () => {
@@ -49,6 +55,15 @@ export const ScanPage: React.FC = () => {
 
   return (
     <div className="relative w-full h-full min-h-[750px] flex flex-col justify-between overflow-hidden bg-black text-white select-none">
+      {/* Toast Notification */}
+      {toastMessage && (
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[350px] bg-forest text-white px-4 py-3 rounded-card shadow-2xl border border-leaf/40 flex items-center gap-2.5 animate-fadeIn">
+          <div className="w-6 h-6 rounded-full bg-leaf text-forest flex items-center justify-center shrink-0">
+            <Check size={14} strokeWidth={3} />
+          </div>
+          <span className="text-caption font-bold leading-snug">{toastMessage}</span>
+        </div>
+      )}
       {/* 1. Full-Bleed Dark Viewfinder with SVG Banana Leaf & Sigatoka Spots */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Dynamic Dark Green to Black Camera Sensor Gradient */}
@@ -230,7 +245,7 @@ export const ScanPage: React.FC = () => {
           {/* Gallery Thumbnail Button */}
           <button
             type="button"
-            onClick={() => alert('Opening photo gallery')}
+            onClick={() => showToast('Opening photo gallery...')}
             className="w-12 h-12 rounded-14 bg-black/50 backdrop-blur-md border border-white/20 flex items-center justify-center overflow-hidden hover:bg-black/70 active:scale-95 transition-all shadow-soft cursor-pointer"
             title="Choose from Gallery"
           >

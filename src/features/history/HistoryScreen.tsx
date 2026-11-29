@@ -417,7 +417,7 @@ export const HistoryScreen: React.FC = () => {
 
       {/* Detail Modal / Drawer when a history item is tapped */}
       {selectedItem && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 animate-in fade-in">
+        <div className="fixed inset-0 max-w-[390px] mx-auto z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 animate-in fade-in">
           <div className="w-full max-w-sm bg-white rounded-3xl p-5 shadow-2xl space-y-4 border border-[#E5EAE4]">
             {/* Header */}
             <div className="flex items-start justify-between">

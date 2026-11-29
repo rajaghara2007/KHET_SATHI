@@ -25,7 +25,7 @@ export const PhoneShell: React.FC<PhoneShellProps> = ({ children }) => {
   return (
     <div className="min-h-screen w-full bg-gradient-to-br from-[#EAF0E8] via-[#F4F7F1] to-[#E2EAE0] flex items-center justify-center sm:p-6 sm:py-10">
       {/* 390x844 Desktop Mockup Frame / Full Screen on Mobile */}
-      <div className="relative w-full sm:w-[390px] h-[100dvh] sm:h-[844px] bg-bg flex flex-col overflow-hidden sm:rounded-[44px] sm:border-[10px] sm:border-black sm:shadow-2xl sm:ring-1 sm:ring-black/10">
+      <div className="relative w-full sm:w-[390px] h-[100dvh] sm:h-[844px] bg-bg flex flex-col overflow-hidden sm:rounded-[44px] sm:border-[10px] sm:border-black sm:shadow-2xl sm:ring-1 sm:ring-black/10 sm:[transform:translateZ(0)]">
         {/* Status Bar */}
         <StatusBar />
 

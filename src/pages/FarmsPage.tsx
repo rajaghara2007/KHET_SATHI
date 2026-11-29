@@ -76,7 +76,7 @@ export const FarmsPage: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 flex flex-col pb-8 bg-bg relative">
+    <div className="flex-1 flex flex-col pb-32 bg-bg relative">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[350px] bg-forest text-white px-4 py-3 rounded-card shadow-2xl border border-leaf/40 flex items-center gap-2.5 animate-fadeIn">
@@ -184,15 +184,16 @@ export const FarmsPage: React.FC = () => {
                     </div>
 
                     <div className="flex-1 min-w-0 space-y-0.5">
-                      <div className="flex items-center justify-between gap-1">
-                        {/* Plot A · Grand Naine on ONE line (truncate if needed) */}
-                        <h4 className="text-card-title font-bold text-ink truncate group-hover:text-forest transition-colors">
+                      <div className="flex items-start justify-between gap-2">
+                        <h4 className="text-card-title font-bold text-ink leading-snug group-hover:text-forest transition-colors">
                           {plot.name} · {plot.variety}
                         </h4>
-                        <StatusPill
-                          status={plot.statusType === 'watch' ? 'watch' : 'healthy'}
-                          label={plot.status}
-                        />
+                        <div className="shrink-0 pt-0.5">
+                          <StatusPill
+                            status={plot.statusType === 'watch' ? 'watch' : 'healthy'}
+                            label={plot.status}
+                          />
+                        </div>
                       </div>
 
                       <p className="text-caption text-muted font-medium">
@@ -256,11 +257,14 @@ export const FarmsPage: React.FC = () => {
             })}
           </div>
         )}
+
+        {/* Bottom clearance spacer */}
+        <div className="h-8 shrink-0" />
       </div>
 
       {/* 4. "+ Add Crop" Bottom Sheet Form */}
       {isAddSheetOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end animate-fadeIn">
+        <div className="fixed inset-0 max-w-[390px] mx-auto z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end animate-fadeIn">
           {/* Dismiss Backdrop */}
           <div className="flex-1" onClick={() => setIsAddSheetOpen(false)} />
 

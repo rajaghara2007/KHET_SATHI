@@ -29,8 +29,8 @@ export const LanguageSelectorModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-xs p-3 animate-in fade-in duration-200">
-      <div className="w-full max-w-[430px] bg-white rounded-t-3xl p-5 pb-7 shadow-2xl border-t border-[#E5EAE4] max-h-[85vh] overflow-y-auto animate-in slide-in-from-bottom duration-250">
+    <div className="fixed inset-0 max-w-[390px] mx-auto z-50 flex items-end justify-center bg-black/50 backdrop-blur-xs p-3 animate-in fade-in duration-200">
+      <div className="w-full max-w-[390px] bg-white rounded-t-3xl p-5 pb-7 shadow-2xl border-t border-[#E5EAE4] max-h-[85vh] overflow-y-auto animate-in slide-in-from-bottom duration-250">
         <div className="flex items-center justify-between pb-3 border-b border-[#E5EAE4] mb-4">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-xl bg-[#EBF3EE] text-[#1B5E3B] flex items-center justify-center">

@@ -47,6 +47,12 @@ import {
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
 
   // 400ms skeleton loading simulation
   useEffect(() => {
@@ -64,13 +70,23 @@ export const HomePage: React.FC = () => {
   );
 
   return (
-    <div className="flex-1 flex flex-col pb-8 bg-bg">
+    <div className="flex-1 flex flex-col pb-32 bg-bg relative">
+      {/* Toast Notification */}
+      {toastMessage && (
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[350px] bg-forest text-white px-4 py-3 rounded-card shadow-2xl border border-leaf/40 flex items-center gap-2.5 animate-fadeIn">
+          <div className="w-6 h-6 rounded-full bg-leaf text-forest flex items-center justify-center shrink-0">
+            <Check size={14} strokeWidth={3} />
+          </div>
+          <span className="text-caption font-bold leading-snug">{toastMessage}</span>
+        </div>
+      )}
+
       {/* 1. Header: Logo tile + KhetSathi bold + Banana Advisory + gold PRO pill + Hindi + Bell with red dot */}
       <TopBarTab
         isHomeLogo
         subtitle="Banana Advisory"
         hasUnreadNotification
-        onLanguageClick={() => alert('Language switcher: Hindi, Gujarati, Marathi, English')}
+        onLanguageClick={() => showToast('Language selector: Hindi, Gujarati, Marathi, English')}
         onNotificationClick={() => navigate('/history')}
       />
 
@@ -484,12 +500,12 @@ export const HomePage: React.FC = () => {
 
             {/* 7. Horizontal Scroll Row: Mandi Card + Leaf Spot Risk Alert Card */}
             <section className="space-y-2 pt-1">
-              <div className="flex gap-3 overflow-x-auto pb-1.5 -mx-5 px-5 scrollbar-none snap-x">
+              <div className="flex gap-3 overflow-x-auto pb-1.5 -mx-5 px-5 no-scrollbar snap-x">
                 {/* Mandi Card */}
                 <Card
                   interactive
-                  onClick={() => alert(`Mandi Rate: ${mockMandi.crop} at ${mockMandi.market} is ₹${mockMandi.price}/${mockMandi.unit}`)}
-                  className="w-[260px] shrink-0 p-3.5 space-y-2 snap-start"
+                  onClick={() => showToast(`Mandi Rate: ${mockMandi.crop} at ${mockMandi.market} is ₹${mockMandi.price}/${mockMandi.unit}`)}
+                  className="w-[270px] shrink-0 p-3.5 space-y-2 snap-start"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-caption font-semibold text-muted">
@@ -537,7 +553,7 @@ export const HomePage: React.FC = () => {
                 {/* Leaf Spot Risk Warning Card */}
                 <div
                   onClick={() => navigate('/diagnosis')}
-                  className="w-[260px] shrink-0 p-3.5 rounded-card bg-tint-warning border border-banana/50 text-[#854D0E] shadow-soft space-y-2 snap-start cursor-pointer hover:border-banana active:scale-[0.99] transition-all select-none"
+                  className="w-[270px] shrink-0 p-3.5 rounded-card bg-tint-warning border border-banana/50 text-[#854D0E] shadow-soft space-y-2 snap-start cursor-pointer hover:border-banana active:scale-[0.99] transition-all select-none"
                 >
                   <div className="flex items-center justify-between">
                     <Badge variant="warning" size="sm" icon={<AlertTriangle size={10} />}>
@@ -552,11 +568,14 @@ export const HomePage: React.FC = () => {
                     <h4 className="text-card-title font-bold text-[#854D0E] leading-tight">
                       Leaf spot risk rising in your area
                     </h4>
-                    <p className="text-caption text-[#854D0E]/80 mt-0.5 truncate">
+                    <p className="text-caption text-[#854D0E]/80 mt-0.5 leading-snug">
                       Inspect Plot B lower canopy today
                     </p>
                   </div>
                 </div>
+
+                {/* Trailing spacer for end of scroll */}
+                <div className="w-2 shrink-0" />
               </div>
             </section>
 
@@ -602,6 +621,9 @@ export const HomePage: React.FC = () => {
                 <ProgressBar value={plotProgress} tone="forest" height={6} />
               </Card>
             </section>
+
+            {/* Bottom clearance spacer */}
+            <div className="h-8 shrink-0" />
           </>
         )}
       </div>

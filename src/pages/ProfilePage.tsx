@@ -54,7 +54,7 @@ export const ProfilePage: React.FC = () => {
   ];
 
   return (
-    <div className="flex-1 flex flex-col pb-8 bg-bg relative">
+    <div className="flex-1 flex flex-col pb-32 bg-bg relative">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[350px] bg-forest text-white px-4 py-3 rounded-card shadow-2xl border border-leaf/40 flex items-center gap-2.5 animate-fadeIn">
@@ -160,35 +160,35 @@ export const ProfilePage: React.FC = () => {
             onClick={() => setIsLanguageSheetOpen(true)}
             className="flex items-center justify-between p-3.5 hover:bg-bg active:bg-tint-success/30 transition-all cursor-pointer"
           >
-            <div className="flex items-center gap-3">
-              <IconTile tone="forest" size="sm" icon={<Globe size={18} />} />
-              <div>
+            <div className="flex items-center gap-3 flex-1 min-w-0 pr-2">
+              <IconTile tone="forest" size="sm" icon={<Globe size={18} />} className="shrink-0" />
+              <div className="min-w-0 flex-1">
                 <span className="text-card-title font-bold text-ink block leading-tight">
                   Language
                 </span>
-                <span className="text-[11px] text-muted font-medium">
+                <span className="text-[11px] text-muted font-medium block leading-snug">
                   App display & advisory language
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 shrink-0">
               <span className="text-caption font-bold text-forest">
                 {selectedLanguage}
               </span>
-              <ChevronRight size={16} className="text-muted" />
+              <ChevronRight size={16} className="text-muted shrink-0" />
             </div>
           </div>
 
           {/* Row 2: Voice Read-Aloud (Working Toggle, on) */}
           <div className="flex items-center justify-between p-3.5">
-            <div className="flex items-center gap-3">
-              <IconTile tone="green" size="sm" icon={<Volume2 size={18} />} />
-              <div>
+            <div className="flex items-center gap-3 flex-1 min-w-0 pr-2">
+              <IconTile tone="green" size="sm" icon={<Volume2 size={18} />} className="shrink-0" />
+              <div className="min-w-0 flex-1">
                 <span className="text-card-title font-bold text-ink block leading-tight">
                   Voice Read-Aloud
                 </span>
-                <span className="text-[11px] text-muted font-medium">
+                <span className="text-[11px] text-muted font-medium block leading-snug">
                   Auto-speak diagnoses in chosen language
                 </span>
               </div>
@@ -223,18 +223,18 @@ export const ProfilePage: React.FC = () => {
             onClick={() => showToast('Push notifications are enabled.')}
             className="flex items-center justify-between p-3.5 hover:bg-bg active:bg-tint-success/30 transition-all cursor-pointer"
           >
-            <div className="flex items-center gap-3">
-              <IconTile tone="info" size="sm" icon={<Bell size={18} />} />
-              <div>
+            <div className="flex items-center gap-3 flex-1 min-w-0 pr-2">
+              <IconTile tone="info" size="sm" icon={<Bell size={18} />} className="shrink-0" />
+              <div className="min-w-0 flex-1">
                 <span className="text-card-title font-bold text-ink block leading-tight">
                   Notifications
                 </span>
-                <span className="text-[11px] text-muted font-medium">
+                <span className="text-[11px] text-muted font-medium block leading-snug">
                   Weather window & mandi price updates
                 </span>
               </div>
             </div>
-            <ChevronRight size={16} className="text-muted" />
+            <ChevronRight size={16} className="text-muted shrink-0" />
           </div>
 
           {/* Row 4: Spray and Irrigation Alerts */}
@@ -242,18 +242,18 @@ export const ProfilePage: React.FC = () => {
             onClick={() => showToast('Optimal spray window alerts are active for 6-9 AM.')}
             className="flex items-center justify-between p-3.5 hover:bg-bg active:bg-tint-success/30 transition-all cursor-pointer"
           >
-            <div className="flex items-center gap-3">
-              <IconTile tone="banana" size="sm" icon={<Droplets size={18} />} />
-              <div>
+            <div className="flex items-center gap-3 flex-1 min-w-0 pr-2">
+              <IconTile tone="banana" size="sm" icon={<Droplets size={18} />} className="shrink-0" />
+              <div className="min-w-0 flex-1">
                 <span className="text-card-title font-bold text-ink block leading-tight">
                   Spray and Irrigation Alerts
                 </span>
-                <span className="text-[11px] text-muted font-medium">
+                <span className="text-[11px] text-muted font-medium block leading-snug">
                   Low wind & optimal humidity reminders
                 </span>
               </div>
             </div>
-            <ChevronRight size={16} className="text-muted" />
+            <ChevronRight size={16} className="text-muted shrink-0" />
           </div>
 
           {/* Row 5: Saved Advice */}
@@ -261,18 +261,18 @@ export const ProfilePage: React.FC = () => {
             onClick={() => navigate('/history')}
             className="flex items-center justify-between p-3.5 hover:bg-bg active:bg-tint-success/30 transition-all cursor-pointer"
           >
-            <div className="flex items-center gap-3">
-              <IconTile tone="leaf" size="sm" icon={<Bookmark size={18} />} />
-              <div>
+            <div className="flex items-center gap-3 flex-1 min-w-0 pr-2">
+              <IconTile tone="leaf" size="sm" icon={<Bookmark size={18} />} className="shrink-0" />
+              <div className="min-w-0 flex-1">
                 <span className="text-card-title font-bold text-ink block leading-tight">
                   Saved Advice
                 </span>
-                <span className="text-[11px] text-muted font-medium">
+                <span className="text-[11px] text-muted font-medium block leading-snug">
                   Bookmarked fungicide & nutrient schedules
                 </span>
               </div>
             </div>
-            <ChevronRight size={16} className="text-muted" />
+            <ChevronRight size={16} className="text-muted shrink-0" />
           </div>
 
           {/* Row 6: Help and Support */}
@@ -280,18 +280,18 @@ export const ProfilePage: React.FC = () => {
             onClick={() => navigate('/experts')}
             className="flex items-center justify-between p-3.5 hover:bg-bg active:bg-tint-success/30 transition-all cursor-pointer"
           >
-            <div className="flex items-center gap-3">
-              <IconTile tone="forest" size="sm" icon={<HelpCircle size={18} />} />
-              <div>
+            <div className="flex items-center gap-3 flex-1 min-w-0 pr-2">
+              <IconTile tone="forest" size="sm" icon={<HelpCircle size={18} />} className="shrink-0" />
+              <div className="min-w-0 flex-1">
                 <span className="text-card-title font-bold text-ink block leading-tight">
                   Help and Support
                 </span>
-                <span className="text-[11px] text-muted font-medium">
+                <span className="text-[11px] text-muted font-medium block leading-snug">
                   Connect with KVK agronomy helpline
                 </span>
               </div>
             </div>
-            <ChevronRight size={16} className="text-muted" />
+            <ChevronRight size={16} className="text-muted shrink-0" />
           </div>
         </Card>
 
@@ -348,11 +348,14 @@ export const ProfilePage: React.FC = () => {
             Delete account
           </button>
         </div>
+
+        {/* Bottom clearance spacer */}
+        <div className="h-8 shrink-0" />
       </div>
 
       {/* Language Selection Bottom Sheet */}
       {isLanguageSheetOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end animate-fadeIn">
+        <div className="fixed inset-0 max-w-[390px] mx-auto z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end animate-fadeIn">
           <div className="flex-1" onClick={() => setIsLanguageSheetOpen(false)} />
           <div className="bg-card rounded-t-28 p-5 text-ink space-y-4 shadow-2xl border-t border-[#E5EBE3]">
             <div className="w-10 h-1 bg-muted/30 rounded-pill mx-auto mb-1" />
@@ -411,7 +414,7 @@ export const ProfilePage: React.FC = () => {
 
       {/* Logout Confirmation Dialog */}
       {isLogoutDialogOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-5 animate-fadeIn">
+        <div className="fixed inset-0 max-w-[390px] mx-auto z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-5 animate-fadeIn">
           <div className="bg-card rounded-card p-5 max-w-[320px] w-full text-ink space-y-4 shadow-2xl border border-[#E5EBE3]">
             <div className="w-12 h-12 rounded-full bg-tint-danger text-[#DC2626] flex items-center justify-center mx-auto">
               <LogOut size={22} />

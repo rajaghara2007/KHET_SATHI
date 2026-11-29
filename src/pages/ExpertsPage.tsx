@@ -384,7 +384,7 @@ export const ExpertsPage: React.FC = () => {
 
       {/* Chat Bottom Sheet */}
       {activeChatExpert && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end animate-fadeIn">
+        <div className="fixed inset-0 max-w-[390px] mx-auto z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end animate-fadeIn">
           {/* Dismiss Backdrop */}
           <div className="flex-1" onClick={() => setActiveChatExpert(null)} />
 

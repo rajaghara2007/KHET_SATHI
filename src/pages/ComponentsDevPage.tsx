@@ -27,14 +27,30 @@ import {
   Sun,
   ShieldCheck,
   TrendingUp,
+  Check,
 } from 'lucide-react';
 
 export const ComponentsDevPage: React.FC = () => {
   const [selectedChip, setSelectedChip] = useState<string>('banana');
   const [stepperStep, setStepperStep] = useState<number>(0);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
 
   return (
-    <div className="flex-1 flex flex-col pb-12 bg-bg">
+    <div className="flex-1 flex flex-col pb-12 bg-bg relative">
+      {/* Toast Notification */}
+      {toastMessage && (
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[350px] bg-forest text-white px-4 py-3 rounded-card shadow-2xl border border-leaf/40 flex items-center gap-2.5 animate-fadeIn">
+          <div className="w-6 h-6 rounded-full bg-leaf text-forest flex items-center justify-center shrink-0">
+            <Check size={14} strokeWidth={3} />
+          </div>
+          <span className="text-caption font-bold leading-snug">{toastMessage}</span>
+        </div>
+      )}
       {/* 1. TopBar Demos */}
       <div className="border-b border-[#E5EBE3] pb-2 mb-4 bg-card">
         <span className="text-[10px] font-bold text-muted uppercase tracking-wider px-5 pt-2 block">
@@ -53,7 +69,7 @@ export const ComponentsDevPage: React.FC = () => {
         <TopBarInner
           title="Plot A • Grand Naine"
           rightAction={<Share2 size={18} />}
-          onRightActionClick={() => alert('Share clicked')}
+          onRightActionClick={() => showToast('Share clicked')}
         />
       </div>
 
@@ -309,7 +325,7 @@ export const ComponentsDevPage: React.FC = () => {
             title="Empty State Verification"
             message="Cleanly structured empty state with standard typography and action."
             actionText="Sample Action"
-            onActionClick={() => alert('EmptyState action')}
+            onActionClick={() => showToast('EmptyState action clicked')}
           />
 
           <Card className="space-y-2.5 mt-3">

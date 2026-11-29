@@ -46,6 +46,12 @@ export const AskPage: React.FC = () => {
   const [isTyping, setIsTyping] = useState<boolean>(false);
   const [savedCards, setSavedCards] = useState<Record<string, boolean>>({});
   const [playingAudioId, setPlayingAudioId] = useState<string | null>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
 
   // Initial chat history as requested by the specification
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -212,10 +218,20 @@ export const AskPage: React.FC = () => {
 
   return (
     <div className="flex-1 flex flex-col h-full min-h-0 bg-bg relative">
+      {/* Toast Notification */}
+      {toastMessage && (
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[350px] bg-forest text-white px-4 py-3 rounded-card shadow-2xl border border-leaf/40 flex items-center gap-2.5 animate-fadeIn">
+          <div className="w-6 h-6 rounded-full bg-leaf text-forest flex items-center justify-center shrink-0">
+            <Check size={14} strokeWidth={3} />
+          </div>
+          <span className="text-caption font-bold leading-snug">{toastMessage}</span>
+        </div>
+      )}
+
       {/* 1. TopBarTab */}
       <TopBarTab
         title="Ask KhetSathi AI"
-        onLanguageClick={() => alert('Language selector: Hindi, Gujarati, Marathi, English')}
+        onLanguageClick={() => showToast('Language selector: Hindi, Gujarati, Marathi, English')}
         onNotificationClick={() => navigate('/history')}
       />
 
@@ -442,7 +458,7 @@ export const AskPage: React.FC = () => {
       </div>
 
       {/* 6. Sticky Input Bar above the nav */}
-      <div className="shrink-0 bg-card/95 backdrop-blur-md border-t border-[#E5EBE3] px-3.5 py-2.5 mb-[84px] z-30 shadow-soft">
+      <div className="shrink-0 bg-card/95 backdrop-blur-md border-t border-[#E5EBE3] px-3.5 py-2.5 mb-[96px] z-30 shadow-soft">
         <form
           onSubmit={(e) => {
             e.preventDefault();
