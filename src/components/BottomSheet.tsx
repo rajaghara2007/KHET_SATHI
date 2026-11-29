@@ -30,12 +30,12 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 max-w-[390px] mx-auto z-50 flex items-end justify-center bg-black/40 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 w-full max-w-[390px] mx-auto z-50 flex items-end justify-center bg-black/40 backdrop-blur-xs animate-in fade-in duration-200">
       {/* Backdrop tap to close */}
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* Sheet Container */}
-      <div className="relative w-full max-w-[390px] bg-white rounded-t-3xl shadow-2xl border-t border-[#E5EAE4] p-5 pb-8 max-h-[88vh] overflow-y-auto animate-in slide-in-from-bottom duration-250 z-10 flex flex-col">
+      <div className="relative w-full max-w-[390px] bg-white rounded-t-3xl shadow-2xl border-t border-[#E5EAE4] p-5 pb-8 max-h-[88%] overflow-y-auto animate-in slide-in-from-bottom duration-250 z-10 flex flex-col">
         {/* Handle bar */}
         <div className="w-12 h-1.5 bg-slate-300 rounded-full mx-auto mb-3 shrink-0" />
 

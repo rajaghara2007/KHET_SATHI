@@ -355,9 +355,9 @@ export const ProfilePage: React.FC = () => {
 
       {/* Language Selection Bottom Sheet */}
       {isLanguageSheetOpen && (
-        <div className="fixed inset-0 max-w-[390px] mx-auto z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end animate-fadeIn">
+        <div className="fixed inset-0 w-full max-w-[390px] mx-auto z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end animate-fadeIn">
           <div className="flex-1" onClick={() => setIsLanguageSheetOpen(false)} />
-          <div className="bg-card rounded-t-28 p-5 text-ink space-y-4 shadow-2xl border-t border-[#E5EBE3]">
+          <div className="bg-card rounded-t-28 p-5 text-ink space-y-4 shadow-2xl border-t border-[#E5EBE3] max-h-[85%] overflow-y-auto no-scrollbar">
             <div className="w-10 h-1 bg-muted/30 rounded-pill mx-auto mb-1" />
             <div className="flex items-center justify-between pb-1">
               <div>
@@ -414,7 +414,7 @@ export const ProfilePage: React.FC = () => {
 
       {/* Logout Confirmation Dialog */}
       {isLogoutDialogOpen && (
-        <div className="fixed inset-0 max-w-[390px] mx-auto z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-5 animate-fadeIn">
+        <div className="fixed inset-0 w-full max-w-[390px] mx-auto z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-5 animate-fadeIn">
           <div className="bg-card rounded-card p-5 max-w-[320px] w-full text-ink space-y-4 shadow-2xl border border-[#E5EBE3]">
             <div className="w-12 h-12 rounded-full bg-tint-danger text-[#DC2626] flex items-center justify-center mx-auto">
               <LogOut size={22} />

@@ -119,3 +119,10 @@
 .animate-scanline {
   animation: scanline 2.2s ease-in-out infinite;
 }
+
+/* Phone Frame Desktop Containment */
+.phone-frame-containment {
+  transform: translate3d(0, 0, 0);
+  contain: paint;
+  perspective: 1000px;
+}

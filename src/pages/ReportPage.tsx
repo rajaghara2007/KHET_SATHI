@@ -107,7 +107,7 @@ export const ReportPage: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 flex flex-col min-h-screen bg-bg relative">
+    <div className="flex-1 flex flex-col h-full min-h-0 bg-bg relative overflow-hidden">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[350px] bg-forest text-white px-4 py-3 rounded-card shadow-2xl border border-leaf/40 flex items-center gap-2.5 animate-fadeIn">
@@ -118,30 +118,33 @@ export const ReportPage: React.FC = () => {
         </div>
       )}
 
-      {/* TopBarInner: Centered One-Line Title & Help Icon */}
-      <TopBarInner
-        title="Report Crop Damage"
-        rightAction={<HelpCircle size={18} className="text-forest" />}
-        onRightActionClick={() =>
-          showToast('PMFBY Guide: Document loss within 72 hours of damage event.')
-        }
-      />
-
-      {/* Stepper Header */}
-      <div className="px-5 pt-1 pb-3 space-y-1 bg-card border-b border-[#E5EBE3]">
-        <Stepper
-          stages={['Details', 'Photos', 'Review']}
-          currentStageIndex={currentStep}
+      {/* Top Header Layer (Fixed at top of screen) */}
+      <div className="shrink-0 z-10 bg-bg">
+        {/* TopBarInner: Centered One-Line Title & Help Icon */}
+        <TopBarInner
+          title="Report Crop Damage"
+          rightAction={<HelpCircle size={18} className="text-forest" />}
+          onRightActionClick={() =>
+            showToast('PMFBY Guide: Document loss within 72 hours of damage event.')
+          }
         />
-        <p className="text-caption text-muted text-center font-semibold pt-0.5 select-none">
-          {currentStep === 0 && 'Step 1 of 3 · About 2 minutes'}
-          {currentStep === 1 && 'Step 2 of 3 · About 1 minute'}
-          {currentStep === 2 && 'Step 3 of 3 · Verification & PDF'}
-        </p>
+
+        {/* Stepper Header */}
+        <div className="px-5 pt-1 pb-3 space-y-1 bg-card border-b border-[#E5EBE3]">
+          <Stepper
+            stages={['Details', 'Photos', 'Review']}
+            currentStageIndex={currentStep}
+          />
+          <p className="text-caption text-muted text-center font-semibold pt-0.5 select-none">
+            {currentStep === 0 && 'Step 1 of 3 · About 2 minutes'}
+            {currentStep === 1 && 'Step 2 of 3 · About 1 minute'}
+            {currentStep === 2 && 'Step 3 of 3 · Verification & PDF'}
+          </p>
+        </div>
       </div>
 
       {/* Scrollable Content Area */}
-      <div className="flex-1 px-5 py-4 space-y-4 pb-36">
+      <div className="flex-1 min-h-0 overflow-y-auto px-5 py-4 space-y-4 no-scrollbar">
         {/* ================= STEP 1: DETAILS ================= */}
         {currentStep === 0 && (
           <>
@@ -656,11 +659,14 @@ export const ReportPage: React.FC = () => {
             )}
           </div>
         )}
+
+        {/* Bottom clearance spacer inside scrollable area */}
+        <div className="h-4 shrink-0" />
       </div>
 
-      {/* Sticky Bottom Bar (White, Blurred) - The ONLY Primary Button on Screen */}
+      {/* Sticky Bottom Bar (Contained in phone screen) - The ONLY Primary Button on Screen */}
       {!isSubmitted && (
-        <div className="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto z-40 bg-card/95 backdrop-blur-md border-t border-[#E5EBE3] p-4 shadow-soft space-y-2">
+        <div className="shrink-0 bg-card/95 backdrop-blur-md border-t border-[#E5EBE3] p-4 shadow-soft space-y-2 z-20">
           {currentStep === 0 && (
             <Button
               variant="primary"
@@ -731,9 +737,9 @@ export const ReportPage: React.FC = () => {
 
       {/* Plot Selection Bottom Sheet */}
       {isPlotSheetOpen && (
-        <div className="fixed inset-0 max-w-[390px] mx-auto z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end animate-fadeIn">
+        <div className="fixed inset-0 w-full max-w-[390px] mx-auto z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end animate-fadeIn">
           <div className="flex-1" onClick={() => setIsPlotSheetOpen(false)} />
-          <div className="bg-card rounded-t-28 p-5 text-ink space-y-4 shadow-2xl border-t border-[#E5EBE3]">
+          <div className="bg-card rounded-t-28 p-5 text-ink space-y-4 shadow-2xl border-t border-[#E5EBE3] max-h-[85%] overflow-y-auto no-scrollbar">
             <div className="w-10 h-1 bg-muted/30 rounded-pill mx-auto mb-1" />
             <div className="flex items-center justify-between pb-1">
               <h3 className="text-section font-bold text-ink">Select Plot for Claim</h3>

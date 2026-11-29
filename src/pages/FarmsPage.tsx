@@ -264,11 +264,11 @@ export const FarmsPage: React.FC = () => {
 
       {/* 4. "+ Add Crop" Bottom Sheet Form */}
       {isAddSheetOpen && (
-        <div className="fixed inset-0 max-w-[390px] mx-auto z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end animate-fadeIn">
+        <div className="fixed inset-0 w-full max-w-[390px] mx-auto z-50 bg-black/70 backdrop-blur-xs flex flex-col justify-end animate-fadeIn">
           {/* Dismiss Backdrop */}
           <div className="flex-1" onClick={() => setIsAddSheetOpen(false)} />
 
-          <div className="bg-card rounded-t-28 p-5 text-ink space-y-4 shadow-2xl border-t border-[#E5EBE3] max-h-[85vh] overflow-y-auto no-scrollbar">
+          <div className="bg-card rounded-t-28 p-5 text-ink space-y-4 shadow-2xl border-t border-[#E5EBE3] max-h-[85%] overflow-y-auto no-scrollbar">
             {/* Sheet Handle */}
             <div className="w-10 h-1 bg-muted/30 rounded-pill mx-auto mb-1" />
 

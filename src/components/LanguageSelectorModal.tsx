@@ -29,8 +29,8 @@ export const LanguageSelectorModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 max-w-[390px] mx-auto z-50 flex items-end justify-center bg-black/50 backdrop-blur-xs p-3 animate-in fade-in duration-200">
-      <div className="w-full max-w-[390px] bg-white rounded-t-3xl p-5 pb-7 shadow-2xl border-t border-[#E5EAE4] max-h-[85vh] overflow-y-auto animate-in slide-in-from-bottom duration-250">
+    <div className="fixed inset-0 w-full max-w-[390px] mx-auto z-50 flex items-end justify-center bg-black/50 backdrop-blur-xs p-3 animate-in fade-in duration-200">
+      <div className="w-full max-w-[390px] bg-white rounded-t-3xl p-5 pb-7 shadow-2xl border-t border-[#E5EAE4] max-h-[85%] overflow-y-auto animate-in slide-in-from-bottom duration-250">
         <div className="flex items-center justify-between pb-3 border-b border-[#E5EAE4] mb-4">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-xl bg-[#EBF3EE] text-[#1B5E3B] flex items-center justify-center">
@@ -57,11 +57,10 @@ export const LanguageSelectorModal: React.FC = () => {
               <button
                 key={item.code}
                 onClick={() => handleSelect(item.code)}
-                className={`touch-target flex flex-col justify-between p-3 rounded-2xl border transition-all text-left cursor-pointer ${
-                  isSelected
-                    ? 'border-[#1B5E3B] bg-[#EBF3EE] shadow-xs ring-1 ring-[#1B5E3B]'
-                    : 'border-[#E5EAE4] bg-white hover:border-[#1B5E3B]/30 hover:bg-[#F6F8F4]'
-                }`}
+                className={`touch-target flex flex-col justify-between p-3 rounded-2xl border transition-all text-left cursor-pointer ${isSelected
+                  ? 'border-[#1B5E3B] bg-[#EBF3EE] shadow-xs ring-1 ring-[#1B5E3B]'
+                  : 'border-[#E5EAE4] bg-white hover:border-[#1B5E3B]/30 hover:bg-[#F6F8F4]'
+                  }`}
               >
                 <div className="flex items-center justify-between w-full">
                   <span className="font-extrabold text-base text-[#1C2520]">{item.native}</span>
