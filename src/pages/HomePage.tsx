@@ -257,26 +257,27 @@ export const HomePage: React.FC = () => {
             </Card>
 
             {/* 4. HeroCard */}
-            <HeroCard className="space-y-3.5">
+            <HeroCard className="space-y-4 p-4 shadow-soft">
               {/* Top Row: Gemini Pill + Multi-lingual Chips */}
               <div className="flex items-center justify-between gap-2">
                 <Badge
                   variant="banana"
-                  icon={<Sparkles size={12} className="text-[#854D0E]" />}
+                  icon={<Sparkles size={12} className="text-forest" />}
+                  className="bg-banana text-forest font-bold border-0 px-2.5 py-1 shadow-2xs shrink-0 select-none"
                 >
                   Gemini AI Active
                 </Badge>
-                <div className="px-2.5 py-0.5 rounded-pill bg-white/15 text-[11px] font-semibold text-white/90 border border-white/20 select-none">
+                <div className="px-2.5 py-1 rounded-pill bg-white/20 backdrop-blur-xs text-[11px] font-bold text-white border border-white/25 shadow-2xs shrink-0 select-none tracking-tight">
                   हिं · ગુજ · मरा · EN
                 </div>
               </div>
 
               {/* Headline & Subtext */}
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <h2 className="text-title font-bold text-white leading-tight">
                   How can we help your farm today?
                 </h2>
-                <p className="text-caption text-white/85 leading-snug">
+                <p className="text-caption text-white/85 leading-relaxed">
                   Ask any crop problem by photo, text or voice for instant ICAR-grounded solutions.
                 </p>
               </div>
@@ -288,7 +289,7 @@ export const HomePage: React.FC = () => {
                   size="sm"
                   icon={<Camera size={14} />}
                   onClick={() => navigate('/scan')}
-                  className="bg-white/20 text-white hover:bg-white/30 border border-white/20 text-[11px] px-1.5"
+                  className="bg-white/20 text-white hover:bg-white/30 border border-white/20 text-[11px] font-bold px-1.5 sm:px-2 whitespace-nowrap [&>span:first-child]:mr-1.5 shadow-2xs"
                 >
                   Photo Scan
                 </Button>
@@ -297,7 +298,7 @@ export const HomePage: React.FC = () => {
                   size="sm"
                   icon={<Mic size={14} />}
                   onClick={() => navigate('/ask')}
-                  className="bg-white/20 text-white hover:bg-white/30 border border-white/20 text-[11px] px-1.5"
+                  className="bg-white/20 text-white hover:bg-white/30 border border-white/20 text-[11px] font-bold px-1.5 sm:px-2 whitespace-nowrap [&>span:first-child]:mr-1.5 shadow-2xs"
                 >
                   Voice
                 </Button>
@@ -306,22 +307,25 @@ export const HomePage: React.FC = () => {
                   size="sm"
                   icon={<MessageSquare size={14} />}
                   onClick={() => navigate('/ask')}
-                  className="bg-white/20 text-white hover:bg-white/30 border border-white/20 text-[11px] px-1.5"
+                  className="bg-white/20 text-white hover:bg-white/30 border border-white/20 text-[11px] font-bold px-1.5 sm:px-2 whitespace-nowrap [&>span:first-child]:mr-1.5 shadow-2xs"
                 >
                   Type
                 </Button>
               </div>
 
               {/* The ONLY Primary Button on Screen */}
-              <Button
-                variant="primary"
-                fullWidth
-                icon={<ArrowRight size={18} />}
-                iconPosition="right"
-                onClick={() => navigate('/ask')}
-              >
-                Ask Now →
-              </Button>
+              <div className="pt-0.5">
+                <Button
+                  variant="primary"
+                  fullWidth
+                  icon={<ArrowRight size={18} />}
+                  iconPosition="right"
+                  onClick={() => navigate('/ask')}
+                  className="font-bold shadow-soft"
+                >
+                  Ask Now →
+                </Button>
+              </div>
             </HeroCard>
 
             {/* 5. Farm Health Card */}
