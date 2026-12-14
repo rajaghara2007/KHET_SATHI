@@ -25,11 +25,10 @@ export const BottomNav: React.FC = () => {
         className="flex flex-col items-center justify-center touch-target flex-1"
       >
         <div
-          className={`flex flex-col items-center justify-center transition-all duration-150 ${
-            isHomeActive
-              ? 'bg-tint-success text-forest font-semibold px-3 py-1 rounded-pill'
-              : 'text-muted hover:text-ink px-2 py-1'
-          }`}
+          className={`flex flex-col items-center justify-center transition-all duration-150 ${isHomeActive
+            ? 'bg-tint-success text-forest font-semibold px-3 py-1 rounded-pill'
+            : 'text-muted hover:text-ink px-2 py-1'
+            }`}
         >
           <Home size={20} strokeWidth={1.75} />
           <span className="text-[11px] font-semibold mt-0.5">Home</span>
@@ -42,11 +41,10 @@ export const BottomNav: React.FC = () => {
         className="flex flex-col items-center justify-center touch-target flex-1"
       >
         <div
-          className={`flex flex-col items-center justify-center transition-all duration-150 ${
-            isFarmsActive
-              ? 'bg-tint-success text-forest font-semibold px-3 py-1 rounded-pill'
-              : 'text-muted hover:text-ink px-2 py-1'
-          }`}
+          className={`flex flex-col items-center justify-center transition-all duration-150 ${isFarmsActive
+            ? 'bg-tint-success text-forest font-semibold px-3 py-1 rounded-pill'
+            : 'text-muted hover:text-ink px-2 py-1'
+            }`}
         >
           <Sprout size={20} strokeWidth={1.75} />
           <span className="text-[11px] font-semibold mt-0.5">My Farms</span>
@@ -59,18 +57,16 @@ export const BottomNav: React.FC = () => {
         className="flex flex-col items-center justify-center touch-target flex-1 -mt-5 relative z-10"
       >
         <div
-          className={`w-14 h-14 rounded-full bg-forest text-leaf flex items-center justify-center shadow-lg transition-all duration-200 ${
-            isAskActive
-              ? 'ring-4 ring-leaf/40 ring-offset-2 ring-offset-card scale-105 shadow-xl'
-              : 'hover:scale-105 active:scale-95'
-          }`}
+          className={`w-14 h-14 rounded-full bg-forest text-leaf flex items-center justify-center shadow-lg transition-all duration-200 ${isAskActive
+            ? 'ring-4 ring-leaf/40 ring-offset-2 ring-offset-card scale-105 shadow-xl'
+            : 'hover:scale-105 active:scale-95'
+            }`}
         >
           <Sparkles size={24} strokeWidth={1.75} className="text-leaf" />
         </div>
         <span
-          className={`text-[11px] font-bold mt-1 tracking-tight ${
-            isAskActive ? 'text-forest font-extrabold' : 'text-muted'
-          }`}
+          className={`text-[11px] font-bold mt-1 tracking-tight ${isAskActive ? 'text-forest font-extrabold' : 'text-muted'
+            }`}
         >
           Ask AI
         </span>
@@ -82,11 +78,10 @@ export const BottomNav: React.FC = () => {
         className="flex flex-col items-center justify-center touch-target flex-1"
       >
         <div
-          className={`flex flex-col items-center justify-center transition-all duration-150 ${
-            isHistoryActive
-              ? 'bg-tint-success text-forest font-semibold px-3 py-1 rounded-pill'
-              : 'text-muted hover:text-ink px-2 py-1'
-          }`}
+          className={`flex flex-col items-center justify-center transition-all duration-150 ${isHistoryActive
+            ? 'bg-tint-success text-forest font-semibold px-3 py-1 rounded-pill'
+            : 'text-muted hover:text-ink px-2 py-1'
+            }`}
         >
           <Clock size={20} strokeWidth={1.75} />
           <span className="text-[11px] font-semibold mt-0.5">History</span>
@@ -99,11 +94,10 @@ export const BottomNav: React.FC = () => {
         className="flex flex-col items-center justify-center touch-target flex-1"
       >
         <div
-          className={`flex flex-col items-center justify-center transition-all duration-150 ${
-            isProfileActive
-              ? 'bg-tint-success text-forest font-semibold px-3 py-1 rounded-pill'
-              : 'text-muted hover:text-ink px-2 py-1'
-          }`}
+          className={`flex flex-col items-center justify-center transition-all duration-150 ${isProfileActive
+            ? 'bg-tint-success text-forest font-semibold px-3 py-1 rounded-pill'
+            : 'text-muted hover:text-ink px-2 py-1'
+            }`}
         >
           <User size={20} strokeWidth={1.75} />
           <span className="text-[11px] font-semibold mt-0.5">Profile</span>

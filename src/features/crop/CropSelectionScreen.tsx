@@ -70,11 +70,10 @@ export const CropSelectionScreen: React.FC = () => {
               key={cat}
               type="button"
               onClick={() => setActiveTab(cat)}
-              className={`px-3 py-1.5 rounded-full text-xs font-bold capitalize whitespace-nowrap transition-all cursor-pointer ${
-                activeTab === cat
-                  ? 'bg-[#1B5E3B] text-white shadow-xs'
-                  : 'bg-white text-[#68736C] border border-[#E5EAE4] hover:bg-slate-50'
-              }`}
+              className={`px-3 py-1.5 rounded-full text-xs font-bold capitalize whitespace-nowrap transition-all cursor-pointer ${activeTab === cat
+                ? 'bg-[#1B5E3B] text-white shadow-xs'
+                : 'bg-white text-[#68736C] border border-[#E5EAE4] hover:bg-slate-50'
+                }`}
             >
               {cat === 'all' ? 'All Crops' : cat}
             </button>
@@ -89,11 +88,10 @@ export const CropSelectionScreen: React.FC = () => {
               <div
                 key={crop.id}
                 onClick={() => handleSelect(crop)}
-                className={`touch-target cursor-pointer rounded-2xl border p-2.5 transition-all flex flex-col justify-between select-none ${
-                  isSelected
-                    ? 'border-[#1B5E3B] bg-[#EBF3EE] shadow-sm ring-2 ring-[#1B5E3B]/30'
-                    : 'border-[#E5EAE4] bg-white hover:border-[#1B5E3B]/40 hover:shadow-2xs'
-                }`}
+                className={`touch-target cursor-pointer rounded-2xl border p-2.5 transition-all flex flex-col justify-between select-none ${isSelected
+                  ? 'border-[#1B5E3B] bg-[#EBF3EE] shadow-sm ring-2 ring-[#1B5E3B]/30'
+                  : 'border-[#E5EAE4] bg-white hover:border-[#1B5E3B]/40 hover:shadow-2xs'
+                  }`}
               >
                 {/* Photo with category badge */}
                 <div className="relative aspect-4/3 rounded-xl overflow-hidden bg-slate-100 border border-[#E5EAE4] mb-2">

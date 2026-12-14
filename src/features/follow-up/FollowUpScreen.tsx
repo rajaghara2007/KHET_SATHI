@@ -94,11 +94,10 @@ export const FollowUpScreen: React.FC = () => {
                   key={opt}
                   type="button"
                   onClick={() => setStage(opt)}
-                  className={`touch-target p-2.5 rounded-xl border text-xs font-bold text-left transition-all cursor-pointer ${
-                    isSelected
-                      ? 'border-[#1B5E3B] bg-[#EBF3EE] text-[#1B5E3B] ring-1 ring-[#1B5E3B]'
-                      : 'border-[#E5EAE4] bg-white text-[#68736C] hover:bg-slate-50'
-                  }`}
+                  className={`touch-target p-2.5 rounded-xl border text-xs font-bold text-left transition-all cursor-pointer ${isSelected
+                    ? 'border-[#1B5E3B] bg-[#EBF3EE] text-[#1B5E3B] ring-1 ring-[#1B5E3B]'
+                    : 'border-[#E5EAE4] bg-white text-[#68736C] hover:bg-slate-50'
+                    }`}
                 >
                   {opt}
                 </button>
@@ -125,11 +124,10 @@ export const FollowUpScreen: React.FC = () => {
                   key={opt}
                   type="button"
                   onClick={() => setAffectedPart(opt)}
-                  className={`touch-target p-2.5 rounded-xl border text-xs font-bold text-left transition-all cursor-pointer ${
-                    isSelected
-                      ? 'border-[#1B5E3B] bg-[#EBF3EE] text-[#1B5E3B] ring-1 ring-[#1B5E3B]'
-                      : 'border-[#E5EAE4] bg-white text-[#68736C] hover:bg-slate-50'
-                  }`}
+                  className={`touch-target p-2.5 rounded-xl border text-xs font-bold text-left transition-all cursor-pointer ${isSelected
+                    ? 'border-[#1B5E3B] bg-[#EBF3EE] text-[#1B5E3B] ring-1 ring-[#1B5E3B]'
+                    : 'border-[#E5EAE4] bg-white text-[#68736C] hover:bg-slate-50'
+                    }`}
                 >
                   {opt}
                 </button>
@@ -155,11 +153,10 @@ export const FollowUpScreen: React.FC = () => {
                   key={opt}
                   type="button"
                   onClick={() => setDuration(opt)}
-                  className={`touch-target p-2 rounded-xl border text-[11px] font-bold text-center transition-all cursor-pointer ${
-                    isSelected
-                      ? 'border-[#1B5E3B] bg-[#EBF3EE] text-[#1B5E3B] ring-1 ring-[#1B5E3B]'
-                      : 'border-[#E5EAE4] bg-white text-[#68736C] hover:bg-slate-50'
-                  }`}
+                  className={`touch-target p-2 rounded-xl border text-[11px] font-bold text-center transition-all cursor-pointer ${isSelected
+                    ? 'border-[#1B5E3B] bg-[#EBF3EE] text-[#1B5E3B] ring-1 ring-[#1B5E3B]'
+                    : 'border-[#E5EAE4] bg-white text-[#68736C] hover:bg-slate-50'
+                    }`}
                 >
                   {opt}
                 </button>
@@ -186,11 +183,10 @@ export const FollowUpScreen: React.FC = () => {
                   key={opt}
                   type="button"
                   onClick={() => setSymptom(opt)}
-                  className={`touch-target p-2.5 rounded-xl border text-xs font-bold text-left transition-all cursor-pointer ${
-                    isSelected
-                      ? 'border-[#1B5E3B] bg-[#EBF3EE] text-[#1B5E3B] ring-1 ring-[#1B5E3B]'
-                      : 'border-[#E5EAE4] bg-white text-[#68736C] hover:bg-slate-50'
-                  }`}
+                  className={`touch-target p-2.5 rounded-xl border text-xs font-bold text-left transition-all cursor-pointer ${isSelected
+                    ? 'border-[#1B5E3B] bg-[#EBF3EE] text-[#1B5E3B] ring-1 ring-[#1B5E3B]'
+                    : 'border-[#E5EAE4] bg-white text-[#68736C] hover:bg-slate-50'
+                    }`}
                 >
                   {opt}
                 </button>

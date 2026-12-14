@@ -54,18 +54,16 @@ export const LanguageScreen: React.FC = () => {
               <div
                 key={item.code}
                 onClick={() => handleSelect(item.code)}
-                className={`touch-target cursor-pointer flex flex-col justify-between p-3.5 rounded-2xl border transition-all ${
-                  isSelected
-                    ? 'border-[#1B5E3B] bg-[#EBF3EE] shadow-sm ring-1 ring-[#1B5E3B]'
-                    : 'border-[#E5EAE4] bg-white hover:border-[#1B5E3B]/30 hover:bg-[#F4F8EE]/50'
-                }`}
+                className={`touch-target cursor-pointer flex flex-col justify-between p-3.5 rounded-2xl border transition-all ${isSelected
+                  ? 'border-[#1B5E3B] bg-[#EBF3EE] shadow-sm ring-1 ring-[#1B5E3B]'
+                  : 'border-[#E5EAE4] bg-white hover:border-[#1B5E3B]/30 hover:bg-[#F4F8EE]/50'
+                  }`}
               >
                 <div className="flex items-start justify-between">
                   <span className="font-black text-lg text-[#1C2520]">{item.native}</span>
                   <div
-                    className={`w-5 h-5 rounded-full flex items-center justify-center transition-colors ${
-                      isSelected ? 'bg-[#1B5E3B] text-white' : 'border border-[#E5EAE4] bg-white'
-                    }`}
+                    className={`w-5 h-5 rounded-full flex items-center justify-center transition-colors ${isSelected ? 'bg-[#1B5E3B] text-white' : 'border border-[#E5EAE4] bg-white'
+                      }`}
                   >
                     {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
                   </div>
